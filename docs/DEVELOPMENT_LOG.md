@@ -49,3 +49,15 @@
 - Se documentó el manifiesto de CloudStream y la separación propuesta entre fuente privada y distribución pública.
 - Bloqueo: no hay una acción de GitHub disponible en la sesión para crear un repositorio. No se alteró la visibilidad del repositorio privado.
 - No se ha publicado ni probado la instalación en CloudStream.
+
+
+## Estado de distribución — 2026-12-02 (repositorio público inicializado)
+
+- Repositorio público confirmado: https://github.com/sylphie07/Sylphra-Latino-Extensions-Repo (public, rama main).
+- Archivos publicados y releídos mediante GitHub: `repo.json`, `plugins.json`, `README.md`.
+- URL de instalación preparada: `https://raw.githubusercontent.com/sylphie07/Sylphra-Latino-Extensions-Repo/main/repo.json`.
+- Se recuperó el artefacto CI #26 (run 46833592567, artifact 15581138988) y se verificó el paquete `ExampleCatalog.cs3`: 12,694 bytes; SHA-256 `6580a9fc377e2f8b744d4e8ee0a1e66096755f8cd326869cfd8c510f1139ced8`.
+- El índice público ya referencia ese hash, tamaño y URL final `.../main/ExampleCatalog.cs3`, pero el paquete binario todavía NO está subido al repositorio público. Por tanto, instalación aún no está lista.
+- Se dejó el paquete compilado en el entorno de trabajo como `/mnt/data/ExampleCatalog.cs3` para carga manual al repositorio público. La integración GitHub disponible permite escribir archivos de texto y crear blobs base64, pero no expone una operación directa de carga de archivos binarios desde el archivo local.
+- No se ha probado instalación real en CloudStream.
+- La extensión es únicamente un catálogo de metadatos de películas de Internet Archive con licencia CC0/Public Domain Mark; no incluye reproducción ni enlaces de streaming.
