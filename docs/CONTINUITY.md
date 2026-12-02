@@ -33,7 +33,7 @@ Crear un repositorio modular de extensiones CloudStream, con preferencia por esp
 - CI #1: fallo por accessor implementation.
 - CI #2: fallo por Kotlin metadata.
 - CI #3: éxito para el scaffold previo (run 46824573814); no incluye la integración de Internet Archive recién aplicada.
-- La integración Internet Archive está aplicada pero pendiente de CI.
+- La integración Internet Archive está aplicada; se corrigió la firma de callbacks para usar ExtractorLink desde el paquete utils y se hizo tolerante el parseo de campos repetibles. CI para el commit f28b7b9 está en cola.
 - No se ha probado instalación ni funcionamiento dentro de CloudStream.
 
 ## Próximos pasos
