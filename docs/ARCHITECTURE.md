@@ -26,6 +26,7 @@ Desarrollar extensiones independientes de CloudStream con arquitectura modular, 
 - El módulo ExampleCatalog registra un plugin CloudStream y un MainAPI vacío.
 - El workflow confirma que se generó al menos un `.cs3` y subió un artefacto.
 - La instalación en CloudStream, la búsqueda y la reproducción aún no están probadas.
+- CI #6 de la integración falló por un import faltante del cliente HTTP; se corrigió importando com.lagradost.cloudstream3.app. CI #7 está pendiente.
 - No hay todavía un proveedor externo de catálogo funcional.
 
 ## Próxima implementación
