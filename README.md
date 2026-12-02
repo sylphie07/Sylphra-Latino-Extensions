@@ -8,9 +8,9 @@ Repositorio privado para desarrollar extensiones de CloudStream centradas en con
 - CI #26 terminó correctamente: ejecutó pruebas unitarias, compiló y empaquetó el plugin.
 - Ejecución: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46833592567.
 - Artefacto CI #26: ID 15581138988. Inspeccionado: contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
-- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con licencias CC0/Public Domain Mark y metadatos regionales explícitos de español latinoamericano.
+- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con metadatos regionales explícitos de español latinoamericano, sin filtro de licencia.
 - La política de validación está separada en CatalogPolicy.kt y cubierta por pruebas JUnit.
-- Se validan códigos regionales, licencias canónicas, identificadores, URLs de detalle y consultas Lucene.
+- Se validan códigos regionales, identificadores, URLs de detalle y consultas Lucene.
 - No hay reproducción de vídeo implementada ni pruebas de instalación/búsqueda dentro de CloudStream.
 
 ## Preferencia de idioma
