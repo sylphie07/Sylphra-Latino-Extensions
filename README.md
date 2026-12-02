@@ -1,25 +1,25 @@
 # Sylphra Latino Extensions
 
-Repositorio privado para desarrollar extensiones de CloudStream con preferencia por contenido en español latino.
+Repositorio privado para desarrollar extensiones de CloudStream centradas en contenido en español latinoamericano.
 
 ## Estado actual
 
 - Estructura Gradle multi-módulo y CI configuradas.
-- CI #3 compiló el scaffold y subió un artefacto .cs3: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46824573814.
-- ExampleCatalog tiene una integración inicial de búsqueda y fichas de películas de Internet Archive con licencia CC0/Public Domain Mark e idioma declarado español.
-- CI #6 falló por un import faltante del cliente HTTP; corregido en el commit 7d2aa9f4dc69a8bc71947529e2c7b7d00422b988. CI #7 pendiente: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46826069078.
-- La integración nueva aún no tiene compilación confirmada ni prueba dentro de CloudStream.
-- No hay reproducción de vídeo implementada.
+- CI #10 compiló correctamente y subió el artefacto `sylphra-latino-extensions`: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46826221163.
+- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con licencia CC0/Public Domain Mark y metadatos regionales explícitos de español latinoamericano.
+- El filtro ya no considera `spa` o «Spanish» genérico como español latino; tampoco acepta `es-ES`.
+- No hay reproducción de vídeo implementada ni pruebas de instalación/búsqueda dentro de CloudStream.
 
-## Alcance
+## Criterio de idioma
 
-- Arquitectura modular compatible con CloudStream.
-- Separación de catálogo, metadatos, temporadas, episodios y reproducción.
-- Preferencia por español latino solo cuando una fuente informa variante o pista de audio verificable. El metadato spa de Internet Archive solo acredita español genérico.
+La prioridad es español latinoamericano. Solo se aceptan variantes regionales declaradas de forma explícita (por ejemplo, `es-419`, `es-MX`, `es-AR`, `es-BO`). El español genérico no basta. Los metadatos regionales tampoco prueban por sí solos que exista una pista de audio latino: cualquier promesa de audio deberá basarse en la verificación de la pista real.
+
+## Alcance y seguridad
+
+- Arquitectura modular con separación de catálogo, metadatos, temporadas, episodios y reproducción.
 - Integraciones únicamente con servicios y contenidos cuya utilización esté autorizada.
+- Las referencias de dominios encontradas durante el análisis estático de Film App 5.0.6 se documentan como indicadores no verificados. Su presencia en un APK no acredita actividad, relación contractual ni permiso para extraer o redistribuir contenido.
 - Compilación reproducible mediante GitHub Actions.
-
-Las referencias de dominios encontradas durante el análisis estático de Film App 5.0.6 se documentan como indicadores no verificados. Su presencia en un APK no acredita actividad, relación contractual ni permiso para extraer o redistribuir contenido.
 
 ## Documentación
 
