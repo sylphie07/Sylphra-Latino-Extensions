@@ -1,8 +1,21 @@
 # Proveedores y referencias investigadas
 
-## Criterio de clasificación
+## ExampleCatalog — Internet Archive
 
-Las referencias siguientes se extrajeron estáticamente del APK Film App 5.0.6. Son cadenas encontradas en el paquete; no se ha observado tráfico de red ni confirmado que estén activas o que la aplicación las utilice en la versión instalada.
+Estado: implementación inicial de catálogo, pendiente de CI y prueba dentro de CloudStream.
+
+- API de búsqueda oficial: `https://archive.org/advancedsearch.php`.
+- API de metadatos oficial: `https://archive.org/metadata/{identifier}`.
+- Consulta restringida a `mediatype:movies`, idioma `spa` y licencias Public Domain Mark 1.0 o CC0 1.0.
+- La ficha vuelve a validar idioma y licencia antes de presentarse.
+- No se extraen archivos, enlaces directos ni streams. `loadLinks()` devuelve `false`.
+- El idioma `spa` acredita español, pero no permite distinguir español latino de castellano ni confirma una pista de audio concreta. Por tanto, esta integración no se presenta como catálogo exclusivamente latino.
+
+La API de Internet Archive permite buscar metadatos y consultar la licencia declarada en el registro del elemento. La licencia es información declarada por quien subió el material; no constituye una garantía legal independiente sobre titularidad. Se mantiene la lista conservadora de CC0 y Public Domain Mark y se enlaza al registro original para que el usuario pueda revisar sus condiciones.
+
+## Referencias estáticas de Film App 5.0.6
+
+Las referencias siguientes se extrajeron estáticamente del APK. No se ha observado tráfico de red ni confirmado que estén activas o que la aplicación las utilice.
 
 | Dominio | Clasificación provisional | Estado |
 |---|---|---|
@@ -20,7 +33,7 @@ Las referencias siguientes se extrajeron estáticamente del APK Film App 5.0.6. 
 
 ## Reglas
 
-- La presencia de un dominio no prueba que sea fuente de catálogo, endpoint vigente o servidor utilizado.
+- La presencia de un dominio no prueba que sea fuente de catálogo, endpoint vigente o permiso de uso.
 - No se desarrollarán extractores para contenido protegido sin autorización del proveedor o titular.
 - Se podrán implementar conectores para APIs oficiales, contenido de dominio público, bibliotecas propias y servicios con permiso explícito.
 - Registrar documentación oficial, alcance de licencia, endpoints permitidos, idioma informado y pruebas reproducibles por cada proveedor.
