@@ -14,10 +14,8 @@ import org.json.JSONObject
 
 /**
  * Catálogo de consulta de Internet Archive.
- *
- * Solo muestra películas con licencia CC0/Public Domain Mark y metadatos
- * explícitos de español latinoamericano. "spa" o "Spanish" sin región no
- * son suficientes. No extrae ni entrega enlaces de reproducción.
+ * Filtra por metadatos explícitos de español latinoamericano; no aplica
+ * filtros de licencia. No extrae ni entrega enlaces de reproducción.
  */
 class ExampleCatalogProvider : MainAPI() {
     override var mainUrl = "https://archive.org"
@@ -60,7 +58,6 @@ class ExampleCatalogProvider : MainAPI() {
                     val identifier = item.optString("identifier").takeIf(CatalogPolicy::isValidIdentifier) ?: continue
                     val title = item.optString("title").takeIf { it.isNotBlank() } ?: continue
                     if (!CatalogPolicy.isLatinAmericanSpanish(item.stringValues("language"))) continue
-                    if (!CatalogPolicy.isAllowedLicense(item.stringValues("licenseurl"))) continue
 
                     add(
                         newMovieSearchResponse(
@@ -85,8 +82,7 @@ class ExampleCatalogProvider : MainAPI() {
             val metadata = JSONObject(app.get("$mainUrl/metadata/$identifier").text)
                 .optJSONObject("metadata") ?: return null
 
-            if (!CatalogPolicy.isAllowedLicense(metadata.stringValues("licenseurl")) ||
-                !CatalogPolicy.isLatinAmericanSpanish(metadata.stringValues("language"))) return null
+            if (!CatalogPolicy.isLatinAmericanSpanish(metadata.stringValues("language"))) return null
 
             val title = metadata.stringValue("title").takeIf { it.isNotBlank() } ?: identifier
             val description = metadata.stringValue("description").takeIf { it.isNotBlank() }
