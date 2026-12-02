@@ -2,11 +2,13 @@
 
 Repositorio privado para investigar y desarrollar extensiones de CloudStream con preferencia por contenido en español latino.
 
-## Estado
+## Estado actual
 
-**Fase:** inicialización y auditoría técnica.  
-**Rama prevista:** `main`.  
-**Estado del código:** todavía no hay proveedores implementados ni compilaciones verificadas.
+- Estructura Gradle multi-módulo creada a partir de la plantilla oficial de CloudStream.
+- Módulo `ExampleCatalog` registrado como proveedor de demostración vacío.
+- Workflow de GitHub Actions configurado para compilar y subir artefactos de prueba.
+- Primera ejecución de CI: en cola; compilación todavía no verificada.
+- No hay proveedores de películas/series implementados.
 
 ## Alcance
 
@@ -21,11 +23,8 @@ Las referencias de dominios encontradas durante el análisis estático de Film A
 ## Documentación
 
 - [Arquitectura](docs/ARCHITECTURE.md)
+- [Compilación y pruebas](docs/BUILD_AND_TESTING.md)
 - [Proveedores y referencias](docs/PROVIDERS.md)
 - [Seguridad](docs/SECURITY.md)
 - [Registro de desarrollo](docs/DEVELOPMENT_LOG.md)
 - [Continuidad](docs/CONTINUITY.md)
-
-## Estado de implementación
-
-Este repositorio comienza vacío. La primera entrega registra el contexto y las restricciones; no contiene extractores ni enlaces de reproducción.
