@@ -1,24 +1,25 @@
 # Registro de desarrollo
 
-## 2026-12-02 — Preferencia de audio y validación regional final
+## 2026-12-02 — Endurecimiento del catálogo y validación regional
 
-### Requisito aclarado
-- Prioridad de reproducción: español latinoamericano primero, inglés como segunda opción.
-- No ofrecer castellano de España como sustituto automático; si solo existe esa pista, no seleccionar esa versión para esta preferencia.
-- spa identifica español genérico y no demuestra variante latinoamericana.
+### Investigación
+- La documentación oficial de Internet Archive define language como idioma principal del material y prefiere códigos MARC21. Estos códigos suelen ser genéricos, por lo que no prueban la variante latinoamericana.
+- Se mantiene la política estricta; no se infiere la región por país de producción ni por título.
+- Referencias consultadas: documentación de metadatos IA y documentación de Advanced Search API.
 
 ### Cambios aplicados
-- ExampleCatalogProvider.kt: filtro regional estricto, con códigos latinoamericanos explícitos y etiquetas inequívocas; excluye es-ES, es-GQ y valores genéricos sin región.
-- Se retiró el filtro remoto language:spa; cada resultado se valida localmente y la ficha vuelve a comprobar idioma/licencia.
-- README, arquitectura y proveedores describen la preferencia futura latino > inglés y los límites del proveedor actual.
-- Documentación de continuidad, desarrollo y pruebas actualizada con estado real de CI y artefactos.
+- ExampleCatalogProvider.kt: los términos de búsqueda ahora escapan operadores y caracteres especiales de Lucene y normalizan espacios de control.
+- ExampleCatalogProvider.kt: el identificador antes de consultar Metadata API se limita a caracteres alfanuméricos, guion y guion bajo, máximo 80 caracteres.
+- ExampleCatalogProvider.kt: la licencia ahora exige URI HTTPS de creativecommons.org, sin userinfo/puerto/query/fragmento y con ruta exacta CC0 1.0 o Public Domain Mark 1.0. Esto evita aceptar coincidencias de texto dentro de URLs ajenas.
+- README.md, docs/ARCHITECTURE.md y docs/PROVIDERS.md actualizados con el endurecimiento y la limitación de idioma MARC21.
+- Se mantiene loadLinks() = false: el proveedor sigue siendo solo catálogo/metadata.
 
-### Verificación
-- CI #10 (run 46826221163): success. Artefacto ID 15576974691.
-- CI #11 (run 46826884000): success. Artefacto ID 15577926934; ZIP inspeccionado y contiene ExampleCatalog.cs3 y plugins.json.
-- CI #12 (run 46827126042): success para commit de código 8a3a129d343c8376ebee29b7cf1609503dfc2f22. Artefacto ID 15578505670; ZIP inspeccionado y contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
-- CI verifica compilación/empaquetado, no instalación ni comportamiento en CloudStream.
-- No se ha probado la búsqueda real ni se han verificado pistas de audio.
+### Estado de verificación
+- CI #12 (run 46827126042): éxito para la implementación regional anterior.
+- CI #13–#15: ejecuciones canceladas al encadenar correcciones antes de terminar la compilación.
+- CI #16 (run 46831345917): en ejecución para el último cambio de código, commit a066378167b0d3055a71164ed4d16e213c71477b. En el momento de este registro, Gradle estaba configurándose; el paso de compilación aún no había comenzado.
+- No se ha probado instalación en CloudStream, búsqueda real ni pistas de audio.
+- No se ha implementado reproducción ni fallback de audio inglés.
 
 ## 2026-12-02 — Dependencia HTTP y correcciones CI
 
