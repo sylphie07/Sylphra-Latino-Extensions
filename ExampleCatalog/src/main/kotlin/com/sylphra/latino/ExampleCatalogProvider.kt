@@ -69,6 +69,7 @@ class ExampleCatalogProvider : MainAPI() {
                     uri.port == -1 &&
                     uri.query == null &&
                     uri.fragment == null &&
+                    path != null &&
                     path in allowedLicensePaths
             } catch (_: Exception) {
                 false
