@@ -2,17 +2,22 @@
 
 ## ExampleCatalog — Internet Archive
 
-Estado: búsqueda y fichas implementadas para películas con licencias CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. CI #12 confirmó compilación y subida del artefacto; todavía no se ha probado instalación ni búsqueda dentro de CloudStream.
+Estado: búsqueda y fichas implementadas para películas con licencia CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. La compilación anterior (CI #12) está verificada; las correcciones de validación y endurecimiento de consultas posteriores requieren su propia CI y pruebas de ejecución.
 
-- API de búsqueda oficial: https://archive.org/advancedsearch.php.
-- API de metadatos oficial: https://archive.org/metadata/{identifier}.
+- API oficial de búsqueda: https://archive.org/advancedsearch.php.
+- API oficial de metadatos: https://archive.org/metadata/{identifier}.
 - La búsqueda obtiene candidatos por tipo de medio y licencia; el proveedor valida después el idioma regional declarado.
 - Se aceptan códigos regionales latinoamericanos explícitos (por ejemplo, es-419, es-MX, es-AR, es-BO) y etiquetas inequívocas como «Latin American Spanish» o «español latinoamericano».
 - Se rechazan spa, es, Spanish y «castellano» cuando aparecen sin una región/variante latinoamericana explícita. No se acepta es-ES.
 - La ficha vuelve a validar idioma y licencia antes de presentarse.
+- La licencia se valida como URI HTTPS canónica de creativecommons.org, sin credenciales, puerto, query ni fragmento, y con ruta exacta CC0 1.0 o Public Domain Mark 1.0.
+- El identificador se valida contra caracteres alfanuméricos, guion y guion bajo, con longitud máxima de 80 caracteres.
+- Los términos de búsqueda se escapan antes de construir la frase Lucene.
 - No se extraen archivos, enlaces directos ni streams. loadLinks() devuelve false.
 
-**Límite importante:** los metadatos regionales son declaraciones del registro/uploader; no demuestran por sí solos que el archivo tenga una pista de audio latino. La integración actual es solo catálogo/metadata, no un reproductor ni un verificador de pistas de audio. Si la variante no está declarada de forma inequívoca, el contenido se excluye para evitar etiquetarlo incorrectamente como latino.
+**Límite importante del idioma:** la documentación de Internet Archive dice que el campo `language` es el idioma principal del material y que se prefieren códigos MARC21. Estos suelen ser códigos genéricos (por ejemplo, `spa`) y no incluyen región. Por tanto, la política regional estricta puede excluir muchos registros e incluso dejar el catálogo sin resultados. No se relaja el filtro para aumentar artificialmente los resultados.
+
+**Límite de verificación:** los metadatos regionales son declaraciones del registro/uploader; no demuestran por sí solos que el archivo tenga una pista de audio latino. La integración actual es solo catálogo/metadata, no un reproductor ni un verificador de pistas de audio. Si la variante no está declarada de forma inequívoca, el contenido se excluye para evitar etiquetarlo incorrectamente como latino.
 
 **Preferencia global de reproducción:** español latinoamericano primero; inglés como segunda opción; el castellano de España no se ofrece como sustituto automático. Esta prioridad solo se podrá aplicar en proveedores futuros que permitan identificar las pistas reales. El catálogo actual de Internet Archive no implementa fallback de audio inglés.
 
