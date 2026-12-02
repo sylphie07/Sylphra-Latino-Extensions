@@ -61,3 +61,21 @@
 - Se dejó el paquete compilado en el entorno de trabajo como `/mnt/data/ExampleCatalog.cs3` para carga manual al repositorio público. La integración GitHub disponible permite escribir archivos de texto y crear blobs base64, pero no expone una operación directa de carga de archivos binarios desde el archivo local.
 - No se ha probado instalación real en CloudStream.
 - La extensión es únicamente un catálogo de metadatos de películas de Internet Archive con licencia CC0/Public Domain Mark; no incluye reproducción ni enlaces de streaming.
+
+
+## 2026-12-02 — Retirada del filtro de licencia
+
+### Motivo y alcance
+- El usuario aclaró que por «libre» se refiere a acceso gratuito monetizado con anuncios. Se explicó que eso no demuestra dominio público ni permiso de redistribución.
+- Se retira CC0/Public Domain Mark como condición de búsqueda, manteniendo exclusivamente el filtro regional estricto de español latinoamericano para la selección de idioma.
+- La integración continúa siendo solo catálogo/metadatos; no se implementan extracción de enlaces, descarga ni reproducción.
+
+### Archivos modificados
+- `ExampleCatalog/src/main/kotlin/com/sylphra/latino/CatalogPolicy.kt`: retirada de allowlist de licencias y de la cláusula licenseurl en la consulta Lucene.
+- `ExampleCatalog/src/main/kotlin/com/sylphra/latino/ExampleCatalogProvider.kt`: retirada de comprobaciones de licencia en búsqueda y ficha; filtro latino conservado.
+- `ExampleCatalog/src/test/kotlin/com/sylphra/latino/CatalogPolicyTest.kt`: prueba de consulta confirma que no incluye licenseurl.
+- `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/PROVIDERS.md`, `README.md`, `docs/CONTINUITY.md`: política y limitaciones documentadas.
+
+### Verificación
+- Cambios escritos en `main`; CI posterior y prueba real en CloudStream pendientes.
+- No afirmar que la nueva versión está instalada o que el catálogo ya devuelve resultados hasta completar esas pruebas.
