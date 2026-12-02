@@ -27,19 +27,6 @@ class ExampleCatalogProvider : MainAPI() {
     override val supportedTypes = setOf(TvType.Movie)
     override val hasMainPage = false
 
-    private val allowedLicensePaths = setOf(
-        "/publicdomain/zero/1.0",
-        "/publicdomain/mark/1.0"
-    )
-
-    // ISO 639-1 + región: solo variantes latinoamericanas explícitas.
-    private val latinAmericanSpanishLocales = setOf(
-        "es-419", "es-ar", "es-bo", "es-cl", "es-co", "es-cr",
-        "es-cu", "es-do", "es-ec", "es-sv", "es-gt", "es-hn",
-        "es-mx", "es-ni", "es-pa", "es-py", "es-pe", "es-pr",
-        "es-uy", "es-ve"
-    )
-
     private fun JSONObject.stringValues(key: String): List<String> {
         return when (val value = opt(key)) {
             is JSONArray -> (0 until value.length()).mapNotNull { index ->
@@ -56,74 +43,14 @@ class ExampleCatalogProvider : MainAPI() {
     private fun JSONObject.stringValue(key: String): String =
         stringValues(key).joinToString(" ").ifBlank { optString(key).takeIf { it != "null" }.orEmpty() }
 
-    private fun isAllowedLicense(values: List<String>): Boolean {
-        return values.any { raw ->
-            val candidate = raw.trim()
-            try {
-                val uri = java.net.URI(candidate).normalize()
-                val host = uri.host?.lowercase()
-                val path = uri.path?.trimEnd('/')
-                uri.scheme.equals("https", ignoreCase = true) &&
-                    host == "creativecommons.org" &&
-                    uri.userInfo == null &&
-                    uri.port == -1 &&
-                    uri.query == null &&
-                    uri.fragment == null &&
-                    path != null &&
-                    path in allowedLicensePaths
-            } catch (_: Exception) {
-                false
-            }
-        }
-    }
-
-    private fun isLatinAmericanSpanish(values: List<String>): Boolean {
-        return values.any { raw ->
-            val normalized = raw.trim().lowercase()
-                .replace('_', '-')
-                .replace(Regex("\\s+"), " ")
-
-            normalized in latinAmericanSpanishLocales ||
-                normalized in setOf(
-                    "latin american spanish",
-                    "spanish (latin america)",
-                    "spanish - latin america",
-                    "español latino",
-                    "español latinoamericano",
-                    "español de latinoamérica",
-                    "espanol latino",
-                    "espanol latinoamericano",
-                    "espanol de latinoamerica"
-                )
-        }
-    }
-
-    private fun escapeLucenePhrase(value: String): String = buildString {
-        value.trim().replace(Regex("\\s+"), " ").forEach { character ->
-            if (character in "+-!(){}[]^\"~*?:\\\\/&|") append('\\')
-            append(character)
-        }
-    }
-
-    private fun searchUrl(query: String): String {
-        val safeQuery = escapeLucenePhrase(query)
-        if (safeQuery.isBlank()) return ""
-        // No se filtra por language:spa: podría ocultar registros regionales.
-        // La variante latinoamericana se valida después, con fail-closed.
-        val lucene = "mediatype:movies AND " +
-            "(licenseurl:*publicdomain/zero/1.0* OR licenseurl:*publicdomain/mark/1.0*) " +
-            "AND title:\"$safeQuery\""
-        val encoded = URLEncoder.encode(lucene, "UTF-8")
-        return "$mainUrl/advancedsearch.php?q=$encoded" +
-            "&fl[]=identifier&fl[]=title&fl[]=year&fl[]=language&fl[]=licenseurl&fl[]=description" +
-            "&rows=50&page=1&output=json"
-    }
+    private fun searchUrl(query: String): String? =
+        CatalogPolicy.buildSearchUrl(query, mainUrl)
 
     override suspend fun search(query: String): List<SearchResponse> {
-        if (query.isBlank()) return emptyList()
+        if (query.isBlank() || searchUrl(query) == null) return emptyList()
 
         return try {
-            val response = app.get(searchUrl(query)).text
+            val response = app.get(searchUrl(query) ?: return emptyList()).text
             val docs = JSONObject(response)
                 .optJSONObject("response")
                 ?.optJSONArray("docs") ?: return emptyList()
@@ -131,10 +58,10 @@ class ExampleCatalogProvider : MainAPI() {
             buildList {
                 for (index in 0 until docs.length()) {
                     val item = docs.optJSONObject(index) ?: continue
-                    val identifier = item.optString("identifier").takeIf { it.isNotBlank() } ?: continue
+                    val identifier = item.optString("identifier").takeIf(CatalogPolicy::isValidIdentifier) ?: continue
                     val title = item.optString("title").takeIf { it.isNotBlank() } ?: continue
-                    if (!isLatinAmericanSpanish(item.stringValues("language"))) continue
-                    if (!isAllowedLicense(item.stringValues("licenseurl"))) continue
+                    if (!CatalogPolicy.isLatinAmericanSpanish(item.stringValues("language"))) continue
+                    if (!CatalogPolicy.isAllowedLicense(item.stringValues("licenseurl"))) continue
 
                     add(
                         newMovieSearchResponse(
