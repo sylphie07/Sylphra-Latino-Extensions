@@ -1,9 +1,9 @@
-version = 1
+version = 2
 
 cloudstream {
-    description = "Proveedor de demostración para validar la instalación y el ciclo de compilación."
+    description = "Catálogo de películas de Internet Archive con licencia CC0 o Public Domain Mark y metadatos de idioma español. Solo metadatos; sin reproducción."
     authors = listOf("Sylphra")
     status = 3
-    tvTypes = listOf("Movie", "TvSeries")
+    tvTypes = listOf("Movie")
     language = "es"
 }
