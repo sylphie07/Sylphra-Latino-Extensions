@@ -56,14 +56,14 @@ internal object CatalogPolicy {
     fun isAllowedLicense(values: List<String>): Boolean =
         values.any { raw ->
             try {
-                val uri = URI(raw.trim()).normalize()
+                val uri = URI(raw.trim())
                 uri.scheme.equals("https", ignoreCase = true) &&
                     uri.host.equals("creativecommons.org", ignoreCase = true) &&
                     uri.userInfo == null &&
                     uri.port == -1 &&
                     uri.query == null &&
                     uri.fragment == null &&
-                    uri.path?.trimEnd('/') in allowedLicensePaths
+                    uri.rawPath?.trimEnd('/') in allowedLicensePaths
             } catch (_: Exception) {
                 false
             }
