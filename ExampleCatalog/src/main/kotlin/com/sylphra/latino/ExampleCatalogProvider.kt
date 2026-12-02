@@ -37,7 +37,7 @@ class ExampleCatalogProvider : MainAPI() {
         "es-419", "es-ar", "es-bo", "es-cl", "es-co", "es-cr",
         "es-cu", "es-do", "es-ec", "es-sv", "es-gt", "es-hn",
         "es-mx", "es-ni", "es-pa", "es-py", "es-pe", "es-pr",
-        "es-uy", "es-ve", "es-gq"
+        "es-uy", "es-ve"
     )
 
     private fun JSONObject.stringValues(key: String): List<String> {
