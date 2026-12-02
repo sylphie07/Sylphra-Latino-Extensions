@@ -1,28 +1,38 @@
 # Registro de desarrollo
 
-## 2026-12-02 — Inicialización documental
+## 2026-12-02 — Inicialización y primer esqueleto CloudStream
 
-### Investigación
-- Se recibió la URL del repositorio privado `sylphie07/Sylphra-Latino-Extensions`.
-- Se consultó metadata de GitHub: repositorio privado, rama predeterminada `main`, tamaño 0.
-- La lista de ramas no devolvió ramas y el endpoint de commits devolvió HTTP 409: repositorio Git vacío.
-- No había README, documentación, commits ni código que preservar.
+### Estado previo
+- Repositorio privado `sylphie07/Sylphra-Latino-Extensions`.
+- Rama predeterminada: `main`.
+- Se verificó que el repositorio inicialmente estaba vacío, sin ramas/commits ni archivos previos.
 
-### Auditoría previa del APK
-- Archivo: `Film_App_v5.0.6.apk`.
-- Tamaño: 11.153.759 bytes.
-- SHA-256: `8de6e1858acb49bb9437f750104021709050f2ae47d8b83e37fa1b971e8c908d`.
-- Se detectaron dos archivos DEX, bibliotecas nativas para varias ABI y cadenas de dominios documentadas en `PROVIDERS.md`.
-- Estos hallazgos son estáticos y no verifican actividad de red, función real ni autorización.
+### Investigación técnica
+- Se inspeccionó la plantilla pública `recloudstream/TestPlugins`, commit `d87d65a16e1a1a7e895993b4e254dc00f0519dff`.
+- Se revisaron su `build.gradle.kts`, `settings.gradle.kts`, módulo ExampleProvider y workflow.
+- Se adoptó la configuración de Gradle/Kotlin/Android observada en la plantilla (AGP 8.7.3, Kotlin 2.1.0, JDK 17, SDK Android 35), con Gradle 8.9 en CI.
 
 ### Cambios aplicados
-- Se crea la documentación inicial del proyecto.
+- `settings.gradle.kts`: inclusión automática de módulos con build script.
+- `build.gradle.kts`: configuración raíz CloudStream para subproyectos.
+- `gradle.properties`: configuración AndroidX y Gradle.
+- `ExampleCatalog/`: proveedor de demostración vacío, registrado con `CloudstreamPlugin`.
+- `.github/workflows/build.yml`: compilación automática y subida de artefactos.
+- `docs/BUILD_AND_TESTING.md`: instrucciones y límites de prueba.
+- Actualizado README y continuidad.
 
-### Pruebas
-- No se ejecutaron compilaciones: aún no existe proyecto Gradle.
-- No se ejecutaron proveedores ni pruebas de reproducción.
+### Pruebas y resultados
+- El push disparó GitHub Actions run #1: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46823651993
+- Último estado consultado: `queued`. No se ha confirmado compilación.
+- No se ha generado ni inspeccionado un archivo `.cs3`.
+- No se ha instalado el plugin en CloudStream.
+
+### Problemas y decisiones
+- La primera extensión es deliberadamente vacía: valida estructura y empaquetado, no ofrece películas, series ni enlaces.
+- Las referencias estáticas del APK Film App no se convierten en extractores sin autorización.
+- No se publica automáticamente en una rama `builds`; el workflow conserva los artefactos dentro de Actions, compatible con la privacidad actual del repositorio.
 
 ### Pendiente
-- Confirmar el contrato/licencia y requisitos de la versión de CloudStream objetivo.
-- Definir un primer proveedor de contenido autorizado.
-- Añadir el esqueleto Gradle y CI después de verificar la plantilla y versión de SDK.
+- Revisar run #1 y corregir errores.
+- Verificar el artefacto `.cs3` e instalación.
+- Seleccionar una primera fuente autorizada.
