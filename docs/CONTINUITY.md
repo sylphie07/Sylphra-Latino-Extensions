@@ -7,11 +7,10 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Rama y estado al 2026-12-02
 
 - Rama autorizada: `main`.
-- CI #10 (run `46826221163`) terminó en `success`: compilación, recolección de archivos y subida del artefacto completadas.
-- Artefacto `sylphra-latino-extensions`, ID `15576974691`, tamaño 10,719 bytes.
-- Commit que compiló: `d09a4e3c63719924a999108b131ff43b24c4d613`.
-- Tras CI #10 se aplicó un ajuste regional estricto en el proveedor y documentación. Esos cambios posteriores requieren su propia CI; no deben considerarse verificados hasta que termine.
-- Último cambio de código: filtro regional estricto para español latinoamericano; pendiente de CI posterior.
+- CI #10 (run `46826221163`) terminó en `success` para la integración anterior; artefacto `sylphra-latino-extensions`, ID `15576974691`.
+- CI #11 (run `46826884000`) terminó en `success` para el primer filtro regional; commit de código `301d430cf70b4830896250f0792506ca829da46a`.
+- El filtro regional excluye códigos no latinoamericanos; se eliminó `es-GQ` (Guinea Ecuatorial) de la lista.
+- El último ajuste de código que elimina `es-GQ` requiere la CI posterior a este commit.
 - No se ha probado instalación ni búsqueda dentro de CloudStream.
 - No existe reproducción de vídeo.
 
@@ -31,8 +30,8 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 
 - Estructura Gradle multi-módulo y CI.
 - ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive, limitadas a licencias CC0 1.0/Public Domain Mark 1.0.
-- Se sustituyó el filtro de español genérico por una lista regional explícita de variantes latinoamericanas; el filtro ahora falla de forma cerrada cuando la región no está declarada.
-- Se retiró el filtro de búsqueda `language:spa` para no descartar de antemano posibles registros regionales; la validación local estricta sigue siendo obligatoria.
+- Se sustituyó el filtro de español genérico por una lista regional explícita de variantes latinoamericanas; el filtro falla de forma cerrada cuando la región no está declarada.
+- Se retiró el filtro remoto `language:spa` para no descartar de antemano posibles registros regionales; la validación local estricta sigue siendo obligatoria.
 - Se mantiene la validación de licencia tanto en búsqueda como en ficha.
 - No se implementa reproducción: `loadLinks()` devuelve `false`.
 - README, arquitectura y documentación de proveedores describen el nuevo criterio regional y sus límites.
@@ -41,15 +40,16 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 
 - CI #1: fallo por accessor implementation.
 - CI #2: fallo por metadata Kotlin; se actualizó Kotlin Gradle Plugin a 2.3.0 y Gradle CI a 8.12.
-- CI #3 (run `46824573814`): éxito para el scaffold previo; artefacto subido. No incluía la integración actual.
+- CI #3 (run `46824573814`): éxito para el scaffold previo.
 - CI #6 (run `46825717722`): fallo por import faltante `com.lagradost.cloudstream3.app`; corregido.
-- CI #7 (run `46826069078`): fallo por falta de NiceHttp en el classpath; corregido añadiendo `com.github.Blatzar:NiceHttp:0.4.11`.
-- CI #10 (run `46826221163`): éxito; se confirmó compilación y subida del artefacto para el commit `d09a4e3c63719924a999108b131ff43b24c4d613`.
-- Los cambios regionales posteriores a CI #10 todavía deben compilarse en una ejecución nueva.
+- CI #7 (run `46826069078`): fallo por falta de NiceHttp; corregido añadiendo `com.github.Blatzar:NiceHttp:0.4.11`.
+- CI #10 (run `46826221163`): éxito; compilación y artefacto confirmados para `d09a4e3c63719924a999108b131ff43b24c4d613`.
+- CI #11 (run `46826884000`): éxito; compiló el filtro regional estricto del commit `301d430cf70b4830896250f0792506ca829da46a`.
+- El ajuste posterior para retirar `es-GQ` está pendiente de CI.
 
 ## Próximos pasos
 
-1. Confirmar que la CI disparada por el filtro regional termina correctamente.
+1. Confirmar CI del último ajuste regional.
 2. Inspeccionar el artefacto resultante y probar instalación en CloudStream si el flujo de herramientas lo permite.
 3. Probar búsqueda con registros reales de Internet Archive y verificar cómo declara sus idiomas.
 4. Evaluar fuentes autorizadas que expongan variante regional y pistas de audio verificables.
