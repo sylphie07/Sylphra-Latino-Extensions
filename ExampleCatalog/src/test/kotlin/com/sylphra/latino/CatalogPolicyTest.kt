@@ -32,6 +32,7 @@ class CatalogPolicyTest {
         assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org:443/publicdomain/zero/1.0")))
         assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/1.0?redirect=evil")))
         assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/1.0/extra")))
+        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/../mark/1.0")))
     }
 
     @Test fun validatesIdentifiers() {
@@ -51,6 +52,8 @@ class CatalogPolicyTest {
         assertNull(CatalogPolicy.identifierFromDetailsUrl("https://user@archive.org/details/movie"))
         assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/movie?next=other"))
         assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/a%2Fb"))
+        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org:443/details/movie"))
+        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/../movie"))
         assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/metadata/movie"))
     }
 
