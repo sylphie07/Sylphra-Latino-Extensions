@@ -134,8 +134,8 @@ class ExampleCatalogProvider : MainAPI() {
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
-        subtitleCallback: (com.lagradost.cloudstream3.SubtitleFile) -> Unit,
-        callback: (com.lagradost.cloudstream3.ExtractorLink) -> Unit
+        subtitleCallback: (SubtitleFile) -> Unit,
+        callback: (ExtractorLink) -> Unit
     ): Boolean {
         // Catálogo de metadatos únicamente: no se distribuyen enlaces de vídeo.
         return false
