@@ -4,8 +4,11 @@ import com.lagradost.cloudstream3.LoadResponse
 import com.lagradost.cloudstream3.MainAPI
 import com.lagradost.cloudstream3.SearchResponse
 import com.lagradost.cloudstream3.TvType
+import com.lagradost.cloudstream3.SubtitleFile
+import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.newMovieLoadResponse
 import com.lagradost.cloudstream3.newMovieSearchResponse
+import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLEncoder
 
@@ -27,6 +30,14 @@ class ExampleCatalogProvider : MainAPI() {
         "creativecommons.org/publicdomain/zero/1.0",
         "creativecommons.org/publicdomain/mark/1.0"
     )
+
+    private fun JSONObject.stringValue(key: String): String {
+        return when (val value = opt(key)) {
+            is JSONArray -> (0 until value.length()).joinToString(" ") { value.optString(it) }
+            is String -> value
+            else -> value?.toString().orEmpty()
+        }
+    }
 
     private fun isAllowedLicense(value: String): Boolean {
         val normalized = value.lowercase()
@@ -65,8 +76,8 @@ class ExampleCatalogProvider : MainAPI() {
                     val item = docs.optJSONObject(index) ?: continue
                     val identifier = item.optString("identifier").takeIf { it.isNotBlank() } ?: continue
                     val title = item.optString("title").takeIf { it.isNotBlank() } ?: continue
-                    val language = item.optString("language")
-                    val license = item.optString("licenseurl")
+                    val language = item.stringValue("language")
+                    val license = item.stringValue("licenseurl")
                     if (!isSpanish(language) || !isAllowedLicense(license)) continue
 
                     add(
@@ -93,13 +104,13 @@ class ExampleCatalogProvider : MainAPI() {
             val metadata = JSONObject(app.get("$mainUrl/metadata/$identifier").text)
                 .optJSONObject("metadata") ?: return null
 
-            val license = metadata.optString("licenseurl")
-            val language = metadata.optString("language")
+            val license = metadata.stringValue("licenseurl")
+            val language = metadata.stringValue("language")
             if (!isAllowedLicense(license) || !isSpanish(language)) return null
 
-            val title = metadata.optString("title").takeIf { it.isNotBlank() } ?: identifier
-            val description = metadata.optString("description").takeIf { it.isNotBlank() }
-            val year = metadata.optString("year").toIntOrNull()
+            val title = metadata.stringValue("title").takeIf { it.isNotBlank() } ?: identifier
+            val description = metadata.stringValue("description").takeIf { it.isNotBlank() }
+            val year = metadata.stringValue("year").toIntOrNull()
             val subjects = metadata.optJSONArray("subject")?.let { array ->
                 (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }
             } ?: emptyList()
