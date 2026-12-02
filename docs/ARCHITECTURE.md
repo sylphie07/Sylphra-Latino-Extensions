@@ -7,7 +7,7 @@ Desarrollar extensiones independientes de CloudStream priorizando contenido en e
 ## Capas
 
 1. **Catálogo:** descubrimiento, búsqueda y fichas.
-2. **Política de catálogo:** validación pura de idioma, licencias, identificadores, URLs y consultas.
+2. **Política de catálogo:** validación pura de idioma, identificadores, URLs y consultas.
 3. **Metadatos:** títulos, identificadores, sinopsis, imágenes, fechas y puntuaciones.
 4. **Episodios:** temporadas, episodios y orden.
 5. **Reproducción:** integración con fuentes autorizadas y compatibles con CloudStream.
@@ -32,17 +32,16 @@ Orden de preferencia cuando la fuente permita verificar las pistas disponibles:
 ## Integración Internet Archive
 
 - La búsqueda usa Advanced Search y la ficha usa Metadata API.
-- Se aceptan únicamente licencias CC0 1.0/Public Domain Mark 1.0 mediante URI HTTPS canónica de creativecommons.org y ruta raw exacta.
 - No se admiten credenciales, puertos explícitos, query strings, fragmentos ni rutas alternativas en URI de licencia.
 - Se escapan caracteres especiales Lucene y se normalizan espacios en la frase de búsqueda; las consultas vacías o mayores a 120 caracteres se rechazan.
 - Se valida el identificador (1–80 caracteres alfanuméricos, guion o guion bajo) antes de usarlo.
 - La URL de detalle debe ser HTTPS en archive.org y coincidir exactamente con /details/{identifier}; se rechazan otros hosts, puertos, query, fragmentos y rutas manipuladas.
 - Internet Archive recomienda códigos MARC21 en el campo language; normalmente son genéricos y no regionales. El filtro latino estricto puede producir pocos o ningún resultado. No se sustituye por inferencia geográfica.
-- El proveedor solo presenta metadatos; loadLinks() devuelve false.
+- El proveedor solo presenta metadatos; loadLinks() devuelve false. Quitar el filtro de licencia no certifica que los archivos de terceros sean de libre distribución.
 
 ## Pruebas automatizadas
 
-CatalogPolicy.kt no depende de Android ni de CloudStream. CatalogPolicyTest.kt cubre idioma regional, exclusiones, licencias, identificadores, URLs, escape Lucene y límites de consulta. GitHub Actions ejecuta :ExampleCatalog:test antes de empaquetar el plugin.
+CatalogPolicy.kt no depende de Android ni de CloudStream. CatalogPolicyTest.kt cubre idioma regional, exclusiones, identificadores, URLs, escape Lucene y límites de consulta; verifica que la consulta no imponga filtro de licencia. GitHub Actions ejecuta :ExampleCatalog:test antes de empaquetar el plugin.
 
 ## Estado verificado
 
