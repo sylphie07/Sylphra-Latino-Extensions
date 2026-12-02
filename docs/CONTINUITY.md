@@ -36,11 +36,11 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Cambios aplicados
 
 - Estructura Gradle multi-módulo y CI.
-- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive, limitadas a licencias CC0 1.0/Public Domain Mark 1.0.
+- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive, filtradas por metadatos explícitos de español latinoamericano; no aplica filtro de licencia.
 - Filtro regional explícito; excluye español genérico, es-ES y es-GQ.
 - CatalogPolicy.kt separa validaciones puras y construcción de consultas.
 - URLs de detalle de archive.org e identificadores validados estrictamente.
-- URI de licencia comparada con ruta raw exacta para rechazar traversal y codificación alternativa.
+- Se retiró la comprobación de licencia de la consulta y de las fichas; se mantienen las validaciones de identificador, URL, consulta e idioma.
 - Consultas Lucene escapadas; longitud limitada a 120 caracteres.
 - 9 pruebas unitarias JUnit ejecutadas antes del empaquetado en CI.
 - No se implementa reproducción: loadLinks() devuelve false.
@@ -90,3 +90,13 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Restricciones conocidas
 
 La integración actual es solo catálogo/metadata. Los registros y licencias son declaraciones de Internet Archive/uploader y requieren revisión de cada elemento. La lista de dominios de Film App sigue sin estar verificada. El filtro regional depende de metadatos explícitos y puede producir pocos o ningún resultado.
+
+
+## Cambio de política de catálogo — 2026-12-02
+
+- Solicitud del usuario: retirar la comprobación CC0/Public Domain Mark y conservar el filtro estricto de español latinoamericano.
+- Contexto aclarado: el usuario se refiere a páginas de acceso gratuito financiadas mediante anuncios. Esa condición no acredita dominio público ni derechos de redistribución.
+- Cambio de código aplicado: la consulta de Internet Archive ya no filtra por licenseurl; search() y load() ya no rechazan registros por licencia.
+- Se conserva el filtro regional explícito y las validaciones de identificador, URL HTTPS canónica y consulta Lucene.
+- Alcance sin cambios: catálogo de metadatos únicamente; loadLinks() continúa devolviendo false. No se extraen ni reproducen archivos de vídeo.
+- Verificación pendiente: CI y pruebas unitarias tras el cambio; todavía no se ha generado un nuevo .cs3.
