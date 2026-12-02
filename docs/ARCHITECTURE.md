@@ -28,6 +28,15 @@ Orden de preferencia cuando la fuente permita verificar las pistas disponibles:
 - Si la variante regional no puede verificarse, no etiquetar el contenido como latino.
 - El fallback al inglés requiere que el proveedor/reproductor pueda identificar una pista inglesa real; no debe inferirse por el idioma original del título.
 
+## Integración Internet Archive
+
+- La búsqueda usa Advanced Search y la ficha usa Metadata API.
+- Se aceptan únicamente licencias CC0 1.0/Public Domain Mark 1.0 mediante URI canónica HTTPS y ruta exacta.
+- Se escapan caracteres especiales Lucene en la frase de búsqueda.
+- Se valida el identificador antes de consultar la Metadata API.
+- Internet Archive recomienda códigos MARC21 en el campo language; normalmente son genéricos y no regionales. El filtro latino estricto puede producir pocos o ningún resultado. No se sustituye por inferencia geográfica.
+- El proveedor solo presenta metadatos; loadLinks() devuelve false.
+
 ## Principios
 
 - No acoplar metadatos a un proveedor de vídeo.
@@ -38,13 +47,11 @@ Orden de preferencia cuando la fuente permita verificar las pistas disponibles:
 
 ## Estado verificado
 
-- La estructura Gradle compila en GitHub Actions.
-- CI #10 (run 46826221163), CI #11 (run 46826884000) y CI #12 (run 46827126042) terminaron con éxito.
-- El artefacto de CI #12 contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
-- ExampleCatalog implementa búsqueda/ficha de Internet Archive con filtro regional estricto y licencias CC0/Public Domain Mark.
+- La estructura Gradle compiló en GitHub Actions hasta CI #12.
+- CI #13 y #14 fueron canceladas por actualizaciones consecutivas; CI #15 se ejecutó para una revisión intermedia. La validación final de los cambios posteriores debe esperar a la última CI.
 - La instalación en CloudStream, la búsqueda real y las pistas de audio aún no están probadas.
 - No hay reproducción ni proveedor externo de vídeo implementado.
 
 ## Próxima implementación
 
-Validar la instalación y búsqueda en CloudStream. Después, evaluar APIs públicas y fuentes autorizadas que expongan variante regional y pistas de audio verificables. Aplicar el orden latino > inglés y excluir el castellano de España como fallback. Mantener la reproducción fuera del alcance hasta confirmar derechos y enlaces directos permitidos.
+Confirmar compilación del endurecimiento de consultas y licencias. Después, añadir pruebas de comportamiento y validar instalación/búsqueda en CloudStream. Evaluar APIs públicas y fuentes autorizadas que expongan variante regional y pistas de audio verificables. Mantener la reproducción fuera del alcance hasta confirmar derechos y enlaces directos permitidos.
