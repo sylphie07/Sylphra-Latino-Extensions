@@ -1,36 +1,40 @@
 # Registro de desarrollo
 
-## 2026-12-02 — Endurecimiento del catálogo y validación regional
+## 2026-12-02 — Pruebas unitarias y endurecimiento de URLs
 
 ### Investigación
-- La documentación oficial de Internet Archive define language como idioma principal del material y prefiere códigos MARC21. Estos códigos suelen ser genéricos, por lo que no prueban la variante latinoamericana.
-- Se mantiene la política estricta; no se infiere la región por país de producción ni por título.
-- Referencias consultadas: documentación de metadatos IA y documentación de Advanced Search API.
+- Se extrajo la política de validación a un objeto Kotlin puro para permitir pruebas sin dependencias Android/CloudStream.
+- Las pruebas añadidas cubren idiomas, licencias, identificadores, URLs de detalle y sanitización de consultas.
+- CI #25 detectó que URI.normalize() podía convertir una ruta de licencia con segmentos de navegación en otra ruta permitida. Aunque el destino normalizado era una ruta CC conocida, la forma no canónica debía rechazarse.
 
 ### Cambios aplicados
-- ExampleCatalogProvider.kt: los términos de búsqueda ahora escapan operadores y caracteres especiales de Lucene y normalizan espacios de control.
-- ExampleCatalogProvider.kt: el identificador antes de consultar Metadata API se limita a caracteres alfanuméricos, guion y guion bajo, máximo 80 caracteres.
-- ExampleCatalogProvider.kt: la licencia ahora exige URI HTTPS de creativecommons.org, sin credenciales, puerto, query ni fragmento y con ruta exacta CC0 1.0 o Public Domain Mark 1.0.
-- README.md, docs/ARCHITECTURE.md y docs/PROVIDERS.md actualizados con el endurecimiento y la limitación de idioma MARC21.
-- Se mantiene loadLinks() = false: el proveedor sigue siendo solo catálogo/metadata.
+- Nuevo ExampleCatalog/src/main/kotlin/com/sylphra/latino/CatalogPolicy.kt: funciones puras para validar idiomas, licencias, identificadores, URLs y construir búsquedas.
+- Nuevo ExampleCatalog/src/test/kotlin/com/sylphra/latino/CatalogPolicyTest.kt: 9 pruebas unitarias.
+- ExampleCatalogProvider.kt: búsqueda y ficha delegan las validaciones en CatalogPolicy; se valida el identificador devuelto por búsqueda y se acepta únicamente la URL canónica de detalle de archive.org.
+- La licencia se compara mediante rawPath exacto, sin normalizar segmentos de ruta; se rechaza path traversal y codificación alternativa.
+- Consultas vacías o mayores a 120 caracteres se rechazan.
+- ExampleCatalog/build.gradle.kts: dependencia JUnit 4.13.2.
+- .github/workflows/build.yml: ejecuta :ExampleCatalog:test antes de empaquetar.
+- README, arquitectura, proveedores, seguridad, compilación y continuidad actualizados.
 
 ### Verificación
-- CI #12 (run 46827126042): success para la implementación regional anterior.
-- CI #13–#15: ejecuciones canceladas durante la secuencia de correcciones consecutivas.
-- CI #16 (run 46831345917): falló por un literal de carácter Kotlin con secuencia de escape no válida en la función de escape Lucene (línea 103). Se corrigió el literal para representar una sola barra invertida.
-- CI #17 (run 46831479807): success para commit bd056a4f5859adaec232141c8a5a4a9906cecac9. Artefacto ID 15581085183 descargado e inspeccionado: ExampleCatalog.cs3 y plugins.json; dentro del .cs3 están manifest.json y classes.dex.
+- CI #23 (run 46832930417): falló por escape de carácter Kotlin no válido en CatalogPolicy.kt; corregido.
+- CI #24 (run 46833154074): success; pruebas unitarias y build completados; artefacto ID 15581240922.
+- CI #25 (run 46833423959): 9 pruebas completadas, 1 falló en la validación de rutas de licencia; la prueba detectó el caso traversal.
+- CI #26 (run 46833592567): success para commit 8e426af487918c4343ee8b0a325efe2ca1daa834. Pruebas unitarias, build, recolección y subida completados. Artefacto ID 15581138988.
+- Artefacto CI #26 descargado e inspeccionado: contiene ExampleCatalog.cs3 y plugins.json; dentro del .cs3 están manifest.json y classes.dex.
 - No se ha probado instalación en CloudStream, búsqueda real ni pistas de audio.
 - No se ha implementado reproducción ni fallback de audio inglés.
 
-## 2026-12-02 — Dependencia HTTP y correcciones CI
+## 2026-12-02 — Endurecimiento del catálogo y validación regional
 
-- CI #7 falló porque Requests no estaba en el classpath de implementación.
-- Se añadió com.github.Blatzar:NiceHttp:0.4.11.
-- CI #10 terminó con success y artefacto subido.
+- Los términos de búsqueda escapan operadores y caracteres especiales Lucene y normalizan espacios.
+- Los identificadores se validan antes de consultar Metadata API.
+- La licencia exige URI HTTPS de creativecommons.org, sin credenciales, puerto, query ni fragmento y con ruta exacta CC0 1.0 o Public Domain Mark 1.0.
+- Se mantiene loadLinks() = false: el proveedor sigue siendo solo catálogo/metadata.
 
 ## 2026-12-02 — Integración inicial de catálogo Internet Archive
 
-- Se implementó búsqueda/ficha de películas de Internet Archive con licencias CC0/Public Domain Mark.
+- Se implementó búsqueda/ficha de Internet Archive con licencias CC0/Public Domain Mark.
 - Se corrigieron imports CloudStream y parseo de campos string/array.
-- loadLinks() sigue devolviendo false; no se implementó reproducción.
-- Solo se integrarán fuentes autorizadas, APIs oficiales o contenido público/propio.
+- No se implementó reproducción.
