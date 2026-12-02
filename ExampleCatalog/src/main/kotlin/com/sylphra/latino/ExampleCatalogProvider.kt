@@ -16,9 +16,9 @@ import java.net.URLEncoder
 /**
  * Catálogo de consulta de Internet Archive.
  *
- * Solo muestra películas cuyo metadato declara Public Domain Mark 1.0
- * o CC0 1.0 y cuyo idioma primario está marcado como español (spa).
- * No extrae ni entrega enlaces de reproducción.
+ * Solo muestra películas con licencia CC0/Public Domain Mark y metadatos
+ * explícitos de español latinoamericano. "spa" o "Spanish" sin región no
+ * son suficientes. No extrae ni entrega enlaces de reproducción.
  */
 class ExampleCatalogProvider : MainAPI() {
     override var mainUrl = "https://archive.org"
@@ -32,29 +32,63 @@ class ExampleCatalogProvider : MainAPI() {
         "creativecommons.org/publicdomain/mark/1.0"
     )
 
-    private fun JSONObject.stringValue(key: String): String {
+    // ISO 639-1 + región: solo variantes latinoamericanas explícitas.
+    private val latinAmericanSpanishLocales = setOf(
+        "es-419", "es-ar", "es-bo", "es-cl", "es-co", "es-cr",
+        "es-cu", "es-do", "es-ec", "es-sv", "es-gt", "es-hn",
+        "es-mx", "es-ni", "es-pa", "es-py", "es-pe", "es-pr",
+        "es-uy", "es-ve", "es-gq"
+    )
+
+    private fun JSONObject.stringValues(key: String): List<String> {
         return when (val value = opt(key)) {
-            is JSONArray -> (0 until value.length()).joinToString(" ") { value.optString(it) }
-            is String -> value
-            else -> value?.toString().orEmpty()
+            is JSONArray -> (0 until value.length()).mapNotNull { index ->
+                value.optString(index).takeIf { it.isNotBlank() }
+            }
+            is String -> value.split(Regex("[;,|\\n]"))
+                .map(String::trim)
+                .filter(String::isNotBlank)
+            null -> emptyList()
+            else -> listOf(value.toString()).filter(String::isNotBlank)
         }
     }
 
-    private fun isAllowedLicense(value: String): Boolean {
-        val normalized = value.lowercase()
-        return allowedLicenseFragments.any(normalized::contains)
+    private fun JSONObject.stringValue(key: String): String =
+        stringValues(key).joinToString(" ").ifBlank { optString(key).takeIf { it != "null" }.orEmpty() }
+
+    private fun isAllowedLicense(values: List<String>): Boolean {
+        return values.any { value ->
+            val normalized = value.lowercase()
+            allowedLicenseFragments.any(normalized::contains)
+        }
     }
 
-    private fun isSpanish(value: String): Boolean {
-        val normalized = value.lowercase().trim()
-        return normalized == "spa" || normalized == "es" ||
-            normalized.startsWith("es-") || normalized == "spanish" ||
-            normalized == "castellano"
+    private fun isLatinAmericanSpanish(values: List<String>): Boolean {
+        return values.any { raw ->
+            val normalized = raw.trim().lowercase()
+                .replace('_', '-')
+                .replace(Regex("\\s+"), " ")
+
+            normalized in latinAmericanSpanishLocales ||
+                normalized in setOf(
+                    "latin american spanish",
+                    "spanish (latin america)",
+                    "spanish - latin america",
+                    "español latino",
+                    "español latinoamericano",
+                    "español de latinoamérica",
+                    "espanol latino",
+                    "espanol latinoamericano",
+                    "espanol de latinoamerica"
+                )
+        }
     }
 
     private fun searchUrl(query: String): String {
         val safeQuery = query.replace("\\", " ").replace("\"", " ").trim()
-        val lucene = "mediatype:movies AND language:spa AND " +
+        // No se filtra por language:spa: podría ocultar registros regionales.
+        // La variante latinoamericana se valida después, con fail-closed.
+        val lucene = "mediatype:movies AND " +
             "(licenseurl:*publicdomain/zero/1.0* OR licenseurl:*publicdomain/mark/1.0*) " +
             "AND title:\"$safeQuery\""
         val encoded = URLEncoder.encode(lucene, "UTF-8")
@@ -77,9 +111,8 @@ class ExampleCatalogProvider : MainAPI() {
                     val item = docs.optJSONObject(index) ?: continue
                     val identifier = item.optString("identifier").takeIf { it.isNotBlank() } ?: continue
                     val title = item.optString("title").takeIf { it.isNotBlank() } ?: continue
-                    val language = item.stringValue("language")
-                    val license = item.stringValue("licenseurl")
-                    if (!isSpanish(language) || !isAllowedLicense(license)) continue
+                    if (!isLatinAmericanSpanish(item.stringValues("language"))) continue
+                    if (!isAllowedLicense(item.stringValues("licenseurl"))) continue
 
                     add(
                         newMovieSearchResponse(
@@ -105,9 +138,8 @@ class ExampleCatalogProvider : MainAPI() {
             val metadata = JSONObject(app.get("$mainUrl/metadata/$identifier").text)
                 .optJSONObject("metadata") ?: return null
 
-            val license = metadata.stringValue("licenseurl")
-            val language = metadata.stringValue("language")
-            if (!isAllowedLicense(license) || !isSpanish(language)) return null
+            if (!isAllowedLicense(metadata.stringValues("licenseurl")) ||
+                !isLatinAmericanSpanish(metadata.stringValues("language"))) return null
 
             val title = metadata.stringValue("title").takeIf { it.isNotBlank() } ?: identifier
             val description = metadata.stringValue("description").takeIf { it.isNotBlank() }
