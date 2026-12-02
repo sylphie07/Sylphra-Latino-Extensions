@@ -66,6 +66,7 @@ subprojects {
         val cloudstream by configurations
         cloudstream("com.lagradost:cloudstream3:pre-release")
         add("implementation", kotlin("stdlib"))
+        add("implementation", "com.github.Blatzar:NiceHttp:0.4.11")
     }
 }
 
