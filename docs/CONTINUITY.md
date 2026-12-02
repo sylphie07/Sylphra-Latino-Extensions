@@ -7,7 +7,7 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Rama y estado al 2026-12-02
 
 - Rama autorizada: main.
-- HEAD actual al registrar esta actualización: 75a374961fffb8521346b6638d583d81376843cf (documentación; el último código probado por CI es bd056a4f5859adaec232141c8a5a4a9906cecac9).
+- HEAD observado antes de este cierre documental: b2a667c647b69f737544f7e08f88206889a69d10 (documentación; el último código probado por CI es bd056a4f5859adaec232141c8a5a4a9906cecac9). Este commit actualiza el checkpoint final de continuidad.
 - CI #10 (run 46826221163): éxito; artefacto ID 15576974691.
 - CI #11 (run 46826884000): éxito; artefacto ID 15577926934.
 - CI #12 (run 46827126042): éxito para el filtro regional; artefacto ID 15578505670.
