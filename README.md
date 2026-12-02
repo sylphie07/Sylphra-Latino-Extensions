@@ -1,14 +1,15 @@
 # Sylphra Latino Extensions
 
-Repositorio privado para investigar y desarrollar extensiones de CloudStream con preferencia por contenido en español latino.
+Repositorio privado para desarrollar extensiones de CloudStream con preferencia por contenido en español latino.
 
 ## Estado actual
 
-- Estructura Gradle multi-módulo creada a partir de la plantilla oficial de CloudStream.
-- Módulo `ExampleCatalog` registrado como proveedor de demostración vacío.
-- Workflow de GitHub Actions configurado para compilar y subir artefactos de prueba.
-- Primera ejecución de CI: en cola; compilación todavía no verificada.
-- No hay proveedores de películas/series implementados.
+- Estructura Gradle multi-módulo creada a partir de la plantilla de CloudStream.
+- Módulo `ExampleCatalog`: plugin de demostración registrado y compilado correctamente por GitHub Actions.
+- CI #3 completada con éxito: [ver ejecución](https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46824573814).
+- El workflow confirmó la generación de al menos un archivo `.cs3` y subió el artefacto `sylphra-latino-extensions`.
+- La instalación en CloudStream todavía no está verificada.
+- No hay proveedores de películas/series funcionales implementados.
 
 ## Alcance
 
