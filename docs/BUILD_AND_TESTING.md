@@ -2,23 +2,28 @@
 
 ## CI
 
-El workflow .github/workflows/build.yml compila en GitHub Actions con JDK 17 y Gradle. Publica los archivos generados como artefacto de la ejecución; no hace push automático a ramas.
+El workflow .github/workflows/build.yml compila en GitHub Actions con JDK 17 y Gradle. Publica los archivos generados como artefacto de la ejecución; no hace push automático a ramas. Los cambios limitados a Markdown/documentación se excluyen de la ejecución automática.
 
 ## Compilación local
 
-Con JDK 17 y Gradle configurados, ejecutar: gradle make makePluginsJson
+Con JDK 17 y Gradle configurados, ejecutar:
+
+```bash
+gradle make makePluginsJson
+```
 
 ## Estado de compilación
 
 - CI #10 (run 46826221163): success; artefacto ID 15576974691.
 - CI #11 (run 46826884000): success; artefacto ID 15577926934.
-- CI #12 (run 46827126042): success para el filtro regional final; artefacto ID 15578505670.
-- El ZIP de CI #12 fue inspeccionado: incluye ExampleCatalog.cs3 y plugins.json; el .cs3 incluye manifest.json y classes.dex.
+- CI #12 (run 46827126042): success para el filtro regional; artefacto ID 15578505670.
+- CI #13–#15: canceladas durante la secuencia de endurecimiento del proveedor.
+- CI #16 (run 46831345917): en ejecución para el código final de endurecimiento (commit a066378167b0d3055a71164ed4d16e213c71477b). El job estaba en la configuración de Gradle; compilación pendiente.
 
 ## Verificación requerida
 
-- Compilación completa de Gradle: verificada por CI #10–#12.
-- Existencia del .cs3 y estructura ZIP: verificada para CI #11 y #12.
+- Compilación completa de Gradle: verificada para CI #10–#12; cambios posteriores esperan CI #16.
+- Existencia del .cs3 y estructura ZIP: verificada para artefactos anteriores.
 - Instalación en CloudStream de prueba: pendiente.
 - Comprobación de que aparece el proveedor: pendiente.
 - Prueba de búsqueda y ficha con registros reales: pendiente.
@@ -27,4 +32,4 @@ Con JDK 17 y Gradle configurados, ejecutar: gradle make makePluginsJson
 
 ## Limitaciones
 
-La CI solo demuestra compilación y empaquetado; no prueba que el plugin se instale, que la API responda como se espera, que existan resultados regionales ni que los archivos tengan audio latino. El fallback al inglés aún no está implementado: depende de un proveedor/reproductor futuro que pueda enumerar pistas.
+La CI solo demuestra compilación y empaquetado; no prueba que el plugin se instale, que la API responda como se espera, que existan resultados regionales ni que los archivos tengan audio latino. Internet Archive prefiere códigos MARC21 en language, que suelen ser genéricos; el filtro regional estricto puede dar cero resultados. El fallback al inglés aún no está implementado: depende de un proveedor/reproductor futuro que pueda enumerar pistas.
