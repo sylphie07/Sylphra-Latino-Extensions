@@ -27,9 +27,9 @@ class ExampleCatalogProvider : MainAPI() {
     override val supportedTypes = setOf(TvType.Movie)
     override val hasMainPage = false
 
-    private val allowedLicenseFragments = listOf(
-        "creativecommons.org/publicdomain/zero/1.0",
-        "creativecommons.org/publicdomain/mark/1.0"
+    private val allowedLicensePaths = setOf(
+        "/publicdomain/zero/1.0",
+        "/publicdomain/mark/1.0"
     )
 
     // ISO 639-1 + región: solo variantes latinoamericanas explícitas.
@@ -69,10 +69,7 @@ class ExampleCatalogProvider : MainAPI() {
                     uri.port == -1 &&
                     uri.query == null &&
                     uri.fragment == null &&
-                    allowedLicenseFragments.any { allowed ->
-                        val allowedUri = java.net.URI(allowed)
-                        path == allowedUri.path.trimEnd('/')
-                    }
+                    path in allowedLicensePaths
             } catch (_: Exception) {
                 false
             }
