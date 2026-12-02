@@ -71,6 +71,14 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 - La especificación del manifiesto y el procedimiento quedan en `docs/PUBLISHING.md`.
 - No se ha publicado ningún archivo ni se ha probado la instalación. No afirmar que el repositorio de distribución existe.
 
+## Distribución pública — estado 2026-12-02
+
+- El repositorio público `Sylphra-Latino-Extensions-Repo` ya existe y está inicializado.
+- `repo.json`, `plugins.json` y `README.md` publicados y verificados.
+- El `.cs3` CI #26 fue recuperado y su hash/tamaño comprobados, pero falta subir el archivo binario `ExampleCatalog.cs3` al repo público.
+- La URL raw de `repo.json` responde JSON correcto; la instalación no se considera verificada hasta que el `.cs3` esté publicado y CloudStream lo instale.
+- Archivo preparado para carga: `/mnt/data/ExampleCatalog.cs3` (12,694 bytes).
+
 ## Próximos pasos
 
 1. Instalar el .cs3 en CloudStream y verificar que aparece el proveedor.
