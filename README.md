@@ -5,14 +5,24 @@ Repositorio privado para desarrollar extensiones de CloudStream centradas en con
 ## Estado actual
 
 - Estructura Gradle multi-módulo y CI configuradas.
-- CI #10 compiló correctamente y subió el artefacto `sylphra-latino-extensions`: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46826221163.
+- CI #10, #11 y #12 terminaron correctamente.
+- CI #12 compiló el filtro regional final y subió el artefacto sylphra-latino-extensions: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46827126042.
+- El artefacto #12 fue inspeccionado: contiene ExampleCatalog.cs3 y plugins.json; el .cs3 incluye manifest.json y classes.dex.
 - ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con licencia CC0/Public Domain Mark y metadatos regionales explícitos de español latinoamericano.
-- El filtro ya no considera `spa` o «Spanish» genérico como español latino; tampoco acepta `es-ES`.
+- El filtro no considera spa o «Spanish» genérico como español latino; tampoco acepta es-ES ni variantes fuera de Latinoamérica.
 - No hay reproducción de vídeo implementada ni pruebas de instalación/búsqueda dentro de CloudStream.
 
-## Criterio de idioma
+## Preferencia de idioma
 
-La prioridad es español latinoamericano. Solo se aceptan variantes regionales declaradas de forma explícita (por ejemplo, `es-419`, `es-MX`, `es-AR`, `es-BO`). El español genérico no basta. Los metadatos regionales tampoco prueban por sí solos que exista una pista de audio latino: cualquier promesa de audio deberá basarse en la verificación de la pista real.
+Orden deseado para reproducción cuando una fuente exponga pistas verificables:
+
+1. Español latinoamericano.
+2. Inglés.
+3. No ofrecer castellano de España como sustituto automático.
+
+Si una película solo tiene audio en castellano de España y no hay pista latina ni inglesa, debe quedar como no disponible para esta preferencia. Los metadatos de idioma no prueban por sí solos que exista una pista de audio: cualquier promesa de audio deberá basarse en la verificación de la pista real.
+
+El proveedor actual de Internet Archive solo cataloga registros con variante latinoamericana declarada; el fallback al inglés queda como política para futuras fuentes/reproductores que puedan enumerar y verificar pistas de audio.
 
 ## Alcance y seguridad
 
