@@ -63,6 +63,14 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 - CI #25 (run 46833423959): una prueba falló y reveló normalización de ruta no canónica.
 - CI #26 (run 46833592567): éxito con validación rawPath exacta, pruebas y build.
 
+## Distribución pública (actualización 2026-12-02)
+
+- Se confirmó que CloudStream necesita una URL pública al manifiesto del repositorio, no la página HTML del repositorio GitHub.
+- Se decidió mantener este repositorio privado y separar la distribución en `sylphie07/Sylphra-Latino-Extensions-Repo`.
+- La integración GitHub conectada no ofrece una acción de creación de repositorios; se requiere crear ese repositorio público manualmente desde la cuenta propietaria.
+- La especificación del manifiesto y el procedimiento quedan en `docs/PUBLISHING.md`.
+- No se ha publicado ningún archivo ni se ha probado la instalación. No afirmar que el repositorio de distribución existe.
+
 ## Próximos pasos
 
 1. Instalar el .cs3 en CloudStream y verificar que aparece el proveedor.
