@@ -2,17 +2,19 @@
 
 ## ExampleCatalog — Internet Archive
 
-Estado: búsqueda y fichas implementadas para películas con licencias CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. La CI #10 confirmó compilación y subida del artefacto; todavía no se ha probado instalación ni búsqueda dentro de CloudStream.
+Estado: búsqueda y fichas implementadas para películas con licencias CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. CI #12 confirmó compilación y subida del artefacto; todavía no se ha probado instalación ni búsqueda dentro de CloudStream.
 
-- API de búsqueda oficial: `https://archive.org/advancedsearch.php`.
-- API de metadatos oficial: `https://archive.org/metadata/{identifier}`.
+- API de búsqueda oficial: https://archive.org/advancedsearch.php.
+- API de metadatos oficial: https://archive.org/metadata/{identifier}.
 - La búsqueda obtiene candidatos por tipo de medio y licencia; el proveedor valida después el idioma regional declarado.
-- Se aceptan códigos regionales latinoamericanos explícitos (por ejemplo, `es-419`, `es-MX`, `es-AR`, `es-BO`) y etiquetas inequívocas como «Latin American Spanish» o «español latinoamericano».
-- Se rechazan `spa`, `es`, `Spanish` y «castellano» cuando aparecen sin una región/variante latinoamericana explícita. No se acepta `es-ES`.
+- Se aceptan códigos regionales latinoamericanos explícitos (por ejemplo, es-419, es-MX, es-AR, es-BO) y etiquetas inequívocas como «Latin American Spanish» o «español latinoamericano».
+- Se rechazan spa, es, Spanish y «castellano» cuando aparecen sin una región/variante latinoamericana explícita. No se acepta es-ES.
 - La ficha vuelve a validar idioma y licencia antes de presentarse.
-- No se extraen archivos, enlaces directos ni streams. `loadLinks()` devuelve `false`.
+- No se extraen archivos, enlaces directos ni streams. loadLinks() devuelve false.
 
 **Límite importante:** los metadatos regionales son declaraciones del registro/uploader; no demuestran por sí solos que el archivo tenga una pista de audio latino. La integración actual es solo catálogo/metadata, no un reproductor ni un verificador de pistas de audio. Si la variante no está declarada de forma inequívoca, el contenido se excluye para evitar etiquetarlo incorrectamente como latino.
+
+**Preferencia global de reproducción:** español latinoamericano primero; inglés como segunda opción; el castellano de España no se ofrece como sustituto automático. Esta prioridad solo se podrá aplicar en proveedores futuros que permitan identificar las pistas reales. El catálogo actual de Internet Archive no implementa fallback de audio inglés.
 
 La licencia es información declarada por quien subió el material; no constituye una garantía legal independiente sobre titularidad. Se mantiene la lista conservadora de CC0 y Public Domain Mark y se enlaza al registro original para que el usuario pueda revisar sus condiciones.
 
