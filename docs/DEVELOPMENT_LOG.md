@@ -25,8 +25,12 @@
 - Se verificó en el código oficial de CloudStream que `ExtractorLink` pertenece a `com.lagradost.cloudstream3.utils`; se corrigió la firma de callbacks. `SubtitleFile` se importa desde `com.lagradost.cloudstream3`.
 - Se añadió lectura de campos JSON que pueden venir como string o array (idioma, licencia y metadatos textuales).
 
-### Verificación
-- CI para el commit final f28b7b9104a3f16284d6cc4dd9313ad8906e01bf está en cola (run 46825717722).
+### Verificación y corrección CI
+- CI #6 (run 46825717722) falló en compilación: app.get no se resolvía porque faltaba importar com.lagradost.cloudstream3.app; los errores posteriores de JSONObject y tipos eran errores en cascada.
+- Se verificó el import en el proveedor oficial MyDramaList del repositorio CloudStream.
+- Cambio aplicado: import explícito com.lagradost.cloudstream3.app en ExampleCatalogProvider.kt.
+- Commit: 7d2aa9f4dc69a8bc71947529e2c7b7d00422b988.
+- CI #7: run 46826069078 en cola al registrar este documento.
 - Pendiente prueba real de búsqueda/ficha en CloudStream.
 
 ## 2026-12-02 — CI #3 compilación exitosa
