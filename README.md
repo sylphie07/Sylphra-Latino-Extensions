@@ -40,3 +40,7 @@ Internet Archive recomienda códigos MARC21 en el campo language, que suelen ide
 - Seguridad: docs/SECURITY.md
 - Registro de desarrollo: docs/DEVELOPMENT_LOG.md
 - Continuidad: docs/CONTINUITY.md
+
+## Distribución en CloudStream
+
+La distribución pública se mantendrá separada del código fuente privado. Consulta [docs/PUBLISHING.md](docs/PUBLISHING.md) para el manifiesto, las URLs previstas y los pasos de publicación. El repositorio público aún debe crearse; no se debe introducir la URL HTML del repositorio privado en CloudStream.
