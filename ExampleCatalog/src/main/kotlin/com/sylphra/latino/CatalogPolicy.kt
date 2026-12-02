@@ -48,38 +48,6 @@ internal object CatalogPolicy {
         }
     }
 
-    fun isAllowedLicense(values: List<String>): Boolean =
-        values.any { raw ->
-            try {
-                val uri = URI(raw.trim())
-                uri.scheme.equals("https", ignoreCase = true) &&
-                    uri.host.equals("creativecommons.org", ignoreCase = true) &&
-                    uri.userInfo == null &&
-                    uri.port == -1 &&
-                    uri.query == null &&
-                    uri.fragment == null &&
-                    uri.rawPath?.trimEnd('/') in allowedLicensePaths
-            } catch (_: Exception) {
-                false
-            }
-        }
-
-    fun isLatinAmericanSpanish(values: List<String>): Boolean =
-        values.any { raw ->
-            val normalized = raw.trim().lowercase()
-                .replace('_', '-')
-                .replace(Regex("\\s+"), " ")
-            normalized in latinAmericanSpanishLocales ||
-                normalized in explicitLatinAmericanSpanishLabels
-        }
-
-    fun escapeLucenePhrase(value: String): String = buildString {
-        value.trim().replace(Regex("\\s+"), " ").forEach { character ->
-            if (character in "+-!(){}[]^\"~*?:\\/&|") append('\\')
-            append(character)
-        }
-    }
-
     fun buildSearchUrl(query: String, baseUrl: String): String? {
         val normalized = query.trim().replace(Regex("\\s+"), " ")
         if (normalized.isBlank() || normalized.length > MAX_QUERY_LENGTH) return null
@@ -88,7 +56,7 @@ internal object CatalogPolicy {
         val lucene = "mediatype:movies AND title:\"$safeQuery\""
         val encoded = URLEncoder.encode(lucene, "UTF-8")
         return "${baseUrl.trimEnd('/')}/advancedsearch.php?q=$encoded" +
-            "&fl[]=identifier&fl[]=title&fl[]=year&fl[]=language&fl[]=licenseurl&fl[]=description" +
+            "&fl[]=identifier&fl[]=title&fl[]=year&fl[]=language&fl[]=description" +
             "&rows=50&page=1&output=json"
     }
 }
