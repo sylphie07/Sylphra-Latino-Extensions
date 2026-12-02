@@ -21,8 +21,12 @@
 - El valor `spa` significa español genérico; no confirma audio latino.
 - La licencia es metadato declarado, no verificación independiente de titularidad.
 
+### Correcciones previas a CI
+- Se verificó en el código oficial de CloudStream que `ExtractorLink` pertenece a `com.lagradost.cloudstream3.utils`; se corrigió la firma de callbacks. `SubtitleFile` se importa desde `com.lagradost.cloudstream3`.
+- Se añadió lectura de campos JSON que pueden venir como string o array (idioma, licencia y metadatos textuales).
+
 ### Verificación
-- Pendiente de ejecutar CI para esta integración.
+- CI para el commit final f28b7b9104a3f16284d6cc4dd9313ad8906e01bf está en cola (run 46825717722).
 - Pendiente prueba real de búsqueda/ficha en CloudStream.
 
 ## 2026-12-02 — CI #3 compilación exitosa
