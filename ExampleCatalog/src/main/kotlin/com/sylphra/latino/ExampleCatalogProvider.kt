@@ -100,7 +100,7 @@ class ExampleCatalogProvider : MainAPI() {
 
     private fun escapeLucenePhrase(value: String): String = buildString {
         value.trim().replace(Regex("\\s+"), " ").forEach { character ->
-            if (character in "+-!(){}[]^\"~*?:\\\\/&|") append('\\\\')
+            if (character in "+-!(){}[]^\"~*?:\\\\/&|") append('\\')
             append(character)
         }
     }
