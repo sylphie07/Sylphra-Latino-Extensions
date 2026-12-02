@@ -30,7 +30,10 @@
 - Se verificó el import en el proveedor oficial MyDramaList del repositorio CloudStream.
 - Cambio aplicado: import explícito com.lagradost.cloudstream3.app en ExampleCatalogProvider.kt.
 - Commit: 7d2aa9f4dc69a8bc71947529e2c7b7d00422b988.
-- CI #7: run 46826069078 en cola al registrar este documento.
+- CI #7 (run 46826069078) falló: el símbolo `app.get` se resolvió tras importar `com.lagradost.cloudstream3.app`, pero el tipo `Requests` no estaba disponible en el classpath de implementación.
+- Referencia de plantilla oficial `recloudstream/TestPlugins`: los módulos incluyen `implementation("com.github.Blatzar:NiceHttp:0.4.11")` para la biblioteca HTTP.
+- Cambio aplicado en `build.gradle.kts`: se añadió `add("implementation", "com.github.Blatzar:NiceHttp:0.4.11")`.
+- Commit: `d09a4e3c63719924a999108b131ff43b24c4d613`. CI #8 pendiente.
 - Pendiente prueba real de búsqueda/ficha en CloudStream.
 
 ## 2026-12-02 — CI #3 compilación exitosa
