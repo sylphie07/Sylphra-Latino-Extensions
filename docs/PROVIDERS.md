@@ -2,7 +2,7 @@
 
 ## ExampleCatalog — Internet Archive
 
-Estado: implementación inicial de catálogo, correcciones de tipos, parseo e import del cliente HTTP aplicadas; CI #7 en cola (run 46826069078), pendiente de prueba dentro de CloudStream.
+Estado: implementación inicial de catálogo, correcciones de tipos, parseo e import del cliente HTTP aplicadas; CI #7 falló por dependencia NiceHttp ausente; se añadió NiceHttp 0.4.11 al classpath de implementación, commit d09a4e3c63719924a999108b131ff43b24c4d613. CI #8 pendiente, antes de prueba dentro de CloudStream.
 
 - API de búsqueda oficial: `https://archive.org/advancedsearch.php`.
 - API de metadatos oficial: `https://archive.org/metadata/{identifier}`.
