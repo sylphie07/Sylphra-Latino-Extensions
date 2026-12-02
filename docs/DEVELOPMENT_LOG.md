@@ -23,9 +23,14 @@
 
 ### Pruebas y resultados
 - El push disparó GitHub Actions run #1: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46823651993
-- Último estado consultado: `queued`. No se ha confirmado compilación.
-- No se ha generado ni inspeccionado un archivo `.cs3`.
+- Run #1 terminó con `failure` en la tarea `Build plugins and repository metadata`.
+- El log identificó `Unresolved reference: implementation` en `build.gradle.kts:68`; no se alcanzó la compilación del módulo ni se generó `.cs3`.
 - No se ha instalado el plugin en CloudStream.
+
+### Corrección aplicada tras la primera CI
+- `build.gradle.kts`: se reemplazó `implementation(kotlin("stdlib"))` por `add("implementation", kotlin("stdlib"))` para evitar el accessor Kotlin DSL no disponible en el script raíz.
+- Commit de corrección: `fb24dd8e301a37f3cee9c00e333268b2224b79f6`.
+- Estado de la corrección: aplicada; pendiente de verificación en una nueva ejecución de Actions.
 
 ### Problemas y decisiones
 - La primera extensión es deliberadamente vacía: valida estructura y empaquetado, no ofrece películas, series ni enlaces.
@@ -33,6 +38,6 @@
 - No se publica automáticamente en una rama `builds`; el workflow conserva los artefactos dentro de Actions, compatible con la privacidad actual del repositorio.
 
 ### Pendiente
-- Revisar run #1 y corregir errores.
+- Verificar el commit de corrección mediante una nueva ejecución de Actions.
 - Verificar el artefacto `.cs3` e instalación.
 - Seleccionar una primera fuente autorizada.
