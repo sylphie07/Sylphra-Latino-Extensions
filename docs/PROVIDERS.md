@@ -2,20 +2,21 @@
 
 ## ExampleCatalog — Internet Archive
 
-Estado: búsqueda y fichas implementadas para películas con licencia CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. La compilación anterior (CI #12) está verificada; las correcciones de validación y endurecimiento de consultas posteriores requieren su propia CI y pruebas de ejecución.
+Estado: búsqueda y fichas implementadas para películas con licencia CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. CI #26 confirmó pruebas unitarias, compilación y empaquetado; la instalación y búsqueda dentro de CloudStream siguen pendientes.
 
 - API oficial de búsqueda: https://archive.org/advancedsearch.php.
 - API oficial de metadatos: https://archive.org/metadata/{identifier}.
 - La búsqueda obtiene candidatos por tipo de medio y licencia; el proveedor valida después el idioma regional declarado.
 - Se aceptan códigos regionales latinoamericanos explícitos (por ejemplo, es-419, es-MX, es-AR, es-BO) y etiquetas inequívocas como «Latin American Spanish» o «español latinoamericano».
-- Se rechazan spa, es, Spanish y «castellano» cuando aparecen sin una región/variante latinoamericana explícita. No se acepta es-ES.
+- Se rechazan spa, es, Spanish y «castellano» cuando aparecen sin una región/variante latinoamericana explícita. No se acepta es-ES ni es-GQ.
 - La ficha vuelve a validar idioma y licencia antes de presentarse.
-- La licencia se valida como URI HTTPS canónica de creativecommons.org, sin credenciales, puerto, query ni fragmento, y con ruta exacta CC0 1.0 o Public Domain Mark 1.0.
-- El identificador se valida contra caracteres alfanuméricos, guion y guion bajo, con longitud máxima de 80 caracteres.
-- Los términos de búsqueda se escapan antes de construir la frase Lucene.
+- La licencia se valida como URI HTTPS de creativecommons.org, sin credenciales, puerto, query ni fragmento, con ruta raw exacta CC0 1.0 o Public Domain Mark 1.0. Las rutas con segmentos de navegación o codificación alternativa no se aceptan.
+- El identificador se limita a 1–80 caracteres alfanuméricos, guion o guion bajo.
+- La URL de detalle debe ser HTTPS en archive.org y seguir el patrón exacto /details/{identifier}.
+- Los términos de búsqueda escapan operadores y caracteres especiales Lucene; consultas vacías o de más de 120 caracteres se rechazan.
 - No se extraen archivos, enlaces directos ni streams. loadLinks() devuelve false.
 
-**Límite importante del idioma:** la documentación de Internet Archive dice que el campo `language` es el idioma principal del material y que se prefieren códigos MARC21. Estos suelen ser códigos genéricos (por ejemplo, `spa`) y no incluyen región. Por tanto, la política regional estricta puede excluir muchos registros e incluso dejar el catálogo sin resultados. No se relaja el filtro para aumentar artificialmente los resultados.
+**Límite importante del idioma:** la documentación de Internet Archive dice que el campo language es el idioma principal del material y que se prefieren códigos MARC21. Estos suelen ser códigos genéricos (por ejemplo, spa) y no incluyen región. Por tanto, la política regional estricta puede excluir muchos registros e incluso dejar el catálogo sin resultados. No se relaja el filtro para aumentar artificialmente los resultados.
 
 **Límite de verificación:** los metadatos regionales son declaraciones del registro/uploader; no demuestran por sí solos que el archivo tenga una pista de audio latino. La integración actual es solo catálogo/metadata, no un reproductor ni un verificador de pistas de audio. Si la variante no está declarada de forma inequívoca, el contenido se excluye para evitar etiquetarlo incorrectamente como latino.
 
