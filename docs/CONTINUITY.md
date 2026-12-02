@@ -7,13 +7,14 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Rama y estado al 2026-12-02
 
 - Rama autorizada: main.
-- Último commit de código: a066378167b0d3055a71164ed4d16e213c71477b (endurecimiento de búsqueda Lucene, validación de licencias e identificadores).
+- Último commit de código: bd056a4f5859adaec232141c8a5a4a9906cecac9 (corrección del literal Kotlin en el escape Lucene; incluye endurecimiento de búsqueda, licencias e identificadores).
 - Los commits posteriores a ese SHA actualizan únicamente documentación: README, arquitectura, proveedores, pruebas, registro y continuidad.
 - CI #10 (run 46826221163): éxito; artefacto ID 15576974691.
 - CI #11 (run 46826884000): éxito; artefacto ID 15577926934.
 - CI #12 (run 46827126042): éxito para el filtro regional final; artefacto ID 15578505670.
 - CI #13–#15: canceladas durante la secuencia de correcciones consecutivas.
-- CI #16 (run 46831345917): en ejecución para el código de endurecimiento; compilación aún pendiente al momento del registro.
+- CI #16 (run 46831345917): falló por un literal de carácter Kotlin con escape no válido en la función de Lucene; corregido en commit bd056a4f5859adaec232141c8a5a4a9906cecac9.
+- CI #17 (run 46831479807): pendiente para verificar la corrección.
 - No se ha probado instalación ni búsqueda dentro de CloudStream.
 - No existe reproducción de vídeo.
 
@@ -54,7 +55,8 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 - CI #11 (run 46826884000): éxito.
 - CI #12 (run 46827126042): éxito.
 - CI #13–#15: canceladas por commits consecutivos.
-- CI #16 (run 46831345917): en ejecución para el último código de proveedor; resultado pendiente.
+- CI #16 (run 46831345917): fallo de compilación por escape de carácter Kotlin; corregido.
+- CI #17 (run 46831479807): pendiente.
 
 ## Próximos pasos
 
