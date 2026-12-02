@@ -7,3 +7,8 @@ cloudstream {
     tvTypes = listOf("Movie")
     language = "es"
 }
+
+
+dependencies {
+    testImplementation("junit:junit:4.13.2")
+}
