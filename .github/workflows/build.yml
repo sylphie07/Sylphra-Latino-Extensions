@@ -35,6 +35,9 @@ jobs:
         with:
           gradle-version: "8.12"
 
+      - name: Run catalog policy unit tests
+        run: gradle :ExampleCatalog:test --stacktrace
+
       - name: Build plugins and repository metadata
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
