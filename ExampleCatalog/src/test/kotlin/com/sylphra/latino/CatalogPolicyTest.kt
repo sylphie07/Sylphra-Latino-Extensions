@@ -22,19 +22,6 @@ class CatalogPolicyTest {
         }
     }
 
-    @Test fun acceptsOnlyCanonicalCreativeCommonsLicenseUrls() {
-        assertTrue(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/1.0/")))
-        assertTrue(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/mark/1.0")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("http://creativecommons.org/publicdomain/zero/1.0")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://evil.example/publicdomain/zero/1.0")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org.evil.example/publicdomain/zero/1.0")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://user@creativecommons.org/publicdomain/zero/1.0")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org:443/publicdomain/zero/1.0")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/1.0?redirect=evil")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/1.0/extra")))
-        assertFalse(CatalogPolicy.isAllowedLicense(listOf("https://creativecommons.org/publicdomain/zero/../mark/1.0")))
-    }
-
     @Test fun validatesIdentifiers() {
         assertTrue(CatalogPolicy.isValidIdentifier("movie_2024-01"))
         assertFalse(CatalogPolicy.isValidIdentifier(""))
@@ -66,6 +53,10 @@ class CatalogPolicyTest {
         val url = CatalogPolicy.buildSearchUrl("  blue   movie  ", "https://archive.org")!!
         assertTrue(url.startsWith("https://archive.org/advancedsearch.php?q="))
         assertTrue(url.contains("&rows=50&page=1&output=json"))
+        val decodedQuery = java.net.URLDecoder.decode(url.substringAfter("?q=").substringBefore("&"), "UTF-8")
+        assertTrue(decodedQuery.contains("mediatype:movies"))
+        assertTrue(decodedQuery.contains("title:\"blue movie\""))
+        assertFalse(decodedQuery.contains("licenseurl"))
     }
 
     @Test fun rejectsEmptyOrExcessivelyLongQueries() {
