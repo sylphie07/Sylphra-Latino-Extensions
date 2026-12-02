@@ -5,7 +5,7 @@
 Repositorio: sylphie07/Sylphra-Latino-Extensions  
 Visibilidad: privado  
 Rama autorizada: main  
-HEAD antes de esta tarea: 1b95c02d0a85f6c74cf695d71fb147afab25e700
+HEAD antes de esta continuación: f28b7b9104a3f16284d6cc4dd9313ad8906e01bf
 
 ## Objetivo
 
@@ -33,12 +33,12 @@ Crear un repositorio modular de extensiones CloudStream, con preferencia por esp
 - CI #1: fallo por accessor implementation.
 - CI #2: fallo por Kotlin metadata.
 - CI #3: éxito para el scaffold previo (run 46824573814); no incluye la integración de Internet Archive recién aplicada.
-- La integración Internet Archive está aplicada; se corrigió la firma de callbacks para usar ExtractorLink desde el paquete utils y se hizo tolerante el parseo de campos repetibles. CI para el commit f28b7b9 está en cola.
+- La integración Internet Archive está aplicada; se corrigió la firma de callbacks para usar ExtractorLink desde el paquete utils y se hizo tolerante el parseo de campos repetibles. CI para f28b7b9 falló por falta del import com.lagradost.cloudstream3.app. Se añadió el import correcto, commit 7d2aa9f4dc69a8bc71947529e2c7b7d00422b988; CI #7 (run 46826069078) está en cola.
 - No se ha probado instalación ni funcionamiento dentro de CloudStream.
 
 ## Próximos pasos
 
-1. Ejecutar/revisar CI tras la integración de Internet Archive.
+1. Revisar CI #7 tras importar el cliente HTTP app y corregir cualquier error restante.
 2. Corregir errores de compilación reales.
 3. Probar búsqueda y ficha; confirmar manejo de campos reales del API.
 4. Confirmar plugin en CloudStream.
