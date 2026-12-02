@@ -14,10 +14,9 @@ gradle make makePluginsJson
 
 ## Estado de compilación
 
-- CI #10 (run `46826221163`) terminó con éxito para el commit `d09a4e3c63719924a999108b131ff43b24c4d613`.
-- Job `build`: todos los pasos completados con `success`.
-- Artefacto `sylphra-latino-extensions`, ID `15576974691`, 10,719 bytes.
-- El filtro regional de español latinoamericano se modificó después de CI #10 y requiere una ejecución nueva para verificar esa revisión.
+- CI #10 (run `46826221163`) terminó con éxito para el commit `d09a4e3c63719924a999108b131ff43b24c4d613`; artefacto ID `15576974691`.
+- CI #11 (run `46826884000`) terminó con éxito para el filtro regional inicial, commit `301d430cf70b4830896250f0792506ca829da46a`.
+- La exclusión adicional de `es-GQ` se aplicó después de CI #11 y requiere una ejecución nueva.
 
 ## Verificación requerida
 
