@@ -11,7 +11,6 @@ import com.lagradost.cloudstream3.newMovieLoadResponse
 import com.lagradost.cloudstream3.newMovieSearchResponse
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.URLEncoder
 
 /**
  * Catálogo de consulta de Internet Archive.
@@ -80,15 +79,14 @@ class ExampleCatalogProvider : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
-        val identifier = url.substringBefore('?').substringAfterLast('/').trim()
-        if (identifier.length !in 1..80 || !identifier.matches(Regex("[A-Za-z0-9_-]+"))) return null
+        val identifier = CatalogPolicy.identifierFromDetailsUrl(url) ?: return null
 
         return try {
             val metadata = JSONObject(app.get("$mainUrl/metadata/$identifier").text)
                 .optJSONObject("metadata") ?: return null
 
-            if (!isAllowedLicense(metadata.stringValues("licenseurl")) ||
-                !isLatinAmericanSpanish(metadata.stringValues("language"))) return null
+            if (!CatalogPolicy.isAllowedLicense(metadata.stringValues("licenseurl")) ||
+                !CatalogPolicy.isLatinAmericanSpanish(metadata.stringValues("language"))) return null
 
             val title = metadata.stringValue("title").takeIf { it.isNotBlank() } ?: identifier
             val description = metadata.stringValue("description").takeIf { it.isNotBlank() }
