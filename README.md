@@ -5,11 +5,12 @@ Repositorio privado para desarrollar extensiones de CloudStream centradas en con
 ## Estado actual
 
 - Estructura Gradle multi-módulo y CI configuradas.
-- CI #17 terminó correctamente para el endurecimiento del proveedor: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46831479807.
-- El artefacto CI #17 fue inspeccionado: contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
-- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con licencia CC0/Public Domain Mark y metadatos regionales explícitos de español latinoamericano.
-- El filtro no considera spa o «Spanish» genérico como español latino; tampoco acepta es-ES ni variantes fuera de Latinoamérica.
-- Se endurecieron la consulta Lucene, la validación de URI de licencia y la validación de identificadores.
+- CI #26 terminó correctamente: ejecutó pruebas unitarias, compiló y empaquetó el plugin.
+- Ejecución: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46833592567.
+- Artefacto CI #26: ID 15581138988. Inspeccionado: contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
+- ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con licencias CC0/Public Domain Mark y metadatos regionales explícitos de español latinoamericano.
+- La política de validación está separada en CatalogPolicy.kt y cubierta por pruebas JUnit.
+- Se validan códigos regionales, licencias canónicas, identificadores, URLs de detalle y consultas Lucene.
 - No hay reproducción de vídeo implementada ni pruebas de instalación/búsqueda dentro de CloudStream.
 
 ## Preferencia de idioma
@@ -29,7 +30,7 @@ Internet Archive recomienda códigos MARC21 en el campo language, que suelen ide
 - Arquitectura modular con separación de catálogo, metadatos, episodios y reproducción.
 - Integraciones únicamente con servicios y contenidos cuya utilización esté autorizada.
 - Las referencias de dominios encontradas durante el análisis estático de Film App 5.0.6 se documentan como indicadores no verificados. Su presencia en un APK no acredita actividad, relación contractual ni permiso para extraer o redistribuir contenido.
-- Compilación reproducible mediante GitHub Actions.
+- Compilación y pruebas reproducibles mediante GitHub Actions.
 
 ## Documentación
 
