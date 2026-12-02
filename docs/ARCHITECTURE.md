@@ -4,7 +4,7 @@
 
 Desarrollar extensiones independientes de CloudStream con arquitectura modular, priorizando metadatos y contenido en español latino.
 
-## Capas propuestas
+## Capas
 
 1. **Catálogo:** descubrimiento, búsqueda y fichas.
 2. **Metadatos:** títulos, identificadores, sinopsis, imágenes, fechas y puntuaciones.
@@ -20,6 +20,14 @@ Desarrollar extensiones independientes de CloudStream con arquitectura modular, 
 - No incluir credenciales, tokens ni cookies privadas en el repositorio.
 - Registrar evidencia y pruebas antes de marcar una integración como funcional.
 
-## Estado
+## Estado verificado
 
-Diseño propuesto. Ningún módulo de proveedor está implementado todavía.
+- La estructura Gradle compila en GitHub Actions.
+- El módulo ExampleCatalog registra un plugin CloudStream y un MainAPI vacío.
+- El workflow confirma que se generó al menos un `.cs3` y subió un artefacto.
+- La instalación en CloudStream, la búsqueda y la reproducción aún no están probadas.
+- No hay todavía un proveedor externo de catálogo funcional.
+
+## Próxima implementación
+
+Validar primero la compatibilidad del plugin en CloudStream y elegir una API pública con condiciones de uso compatibles. Mantener la reproducción fuera del alcance hasta confirmar derechos y enlaces directos permitidos.
