@@ -8,11 +8,6 @@ import java.net.URLEncoder
  * dependencies so the security-sensitive behavior can be unit-tested.
  */
 internal object CatalogPolicy {
-    private val allowedLicensePaths = setOf(
-        "/publicdomain/zero/1.0",
-        "/publicdomain/mark/1.0"
-    )
-
     private val latinAmericanSpanishLocales = setOf(
         "es-419", "es-ar", "es-bo", "es-cl", "es-co", "es-cr",
         "es-cu", "es-do", "es-ec", "es-sv", "es-gt", "es-hn",
@@ -90,9 +85,7 @@ internal object CatalogPolicy {
         if (normalized.isBlank() || normalized.length > MAX_QUERY_LENGTH) return null
 
         val safeQuery = escapeLucenePhrase(normalized)
-        val lucene = "mediatype:movies AND " +
-            "(licenseurl:*publicdomain/zero/1.0* OR licenseurl:*publicdomain/mark/1.0*) " +
-            "AND title:\"$safeQuery\""
+        val lucene = "mediatype:movies AND title:\"$safeQuery\""
         val encoded = URLEncoder.encode(lucene, "UTF-8")
         return "${baseUrl.trimEnd('/')}/advancedsearch.php?q=$encoded" +
             "&fl[]=identifier&fl[]=title&fl[]=year&fl[]=language&fl[]=licenseurl&fl[]=description" +
