@@ -2,15 +2,14 @@
 
 ## ExampleCatalog — Internet Archive
 
-Estado: búsqueda y fichas implementadas para películas con licencia CC0 1.0/Public Domain Mark 1.0 y metadatos regionales explícitos de español latinoamericano. CI #26 confirmó pruebas unitarias, compilación y empaquetado; la instalación y búsqueda dentro de CloudStream siguen pendientes.
+Estado: búsqueda y fichas implementadas para películas con metadatos regionales explícitos de español latinoamericano. No se aplica filtro de licencia. CI #26 confirmó pruebas unitarias, compilación y empaquetado; la instalación y búsqueda dentro de CloudStream siguen pendientes.
 
 - API oficial de búsqueda: https://archive.org/advancedsearch.php.
 - API oficial de metadatos: https://archive.org/metadata/{identifier}.
-- La búsqueda obtiene candidatos por tipo de medio y licencia; el proveedor valida después el idioma regional declarado.
+- La búsqueda obtiene candidatos por tipo de medio y título; el proveedor valida el idioma regional declarado.
 - Se aceptan códigos regionales latinoamericanos explícitos (por ejemplo, es-419, es-MX, es-AR, es-BO) y etiquetas inequívocas como «Latin American Spanish» o «español latinoamericano».
 - Se rechazan spa, es, Spanish y «castellano» cuando aparecen sin una región/variante latinoamericana explícita. No se acepta es-ES ni es-GQ.
-- La ficha vuelve a validar idioma y licencia antes de presentarse.
-- La licencia se valida como URI HTTPS de creativecommons.org, sin credenciales, puerto, query ni fragmento, con ruta raw exacta CC0 1.0 o Public Domain Mark 1.0. Las rutas con segmentos de navegación o codificación alternativa no se aceptan.
+- La ficha vuelve a validar el idioma regional antes de presentarse.
 - El identificador se limita a 1–80 caracteres alfanuméricos, guion o guion bajo.
 - La URL de detalle debe ser HTTPS en archive.org y seguir el patrón exacto /details/{identifier}.
 - Los términos de búsqueda escapan operadores y caracteres especiales Lucene; consultas vacías o de más de 120 caracteres se rechazan.
@@ -22,7 +21,7 @@ Estado: búsqueda y fichas implementadas para películas con licencia CC0 1.0/Pu
 
 **Preferencia global de reproducción:** español latinoamericano primero; inglés como segunda opción; el castellano de España no se ofrece como sustituto automático. Esta prioridad solo se podrá aplicar en proveedores futuros que permitan identificar las pistas reales. El catálogo actual de Internet Archive no implementa fallback de audio inglés.
 
-La licencia es información declarada por quien subió el material; no constituye una garantía legal independiente sobre titularidad. Se mantiene la lista conservadora de CC0 y Public Domain Mark y se enlaza al registro original para que el usuario pueda revisar sus condiciones.
+El filtro de licencia se retiró a petición del usuario. El acceso gratuito con publicidad no demuestra por sí solo que una obra esté en dominio público ni que se permita redistribuirla. Esta extensión solo consulta metadatos y no descarga ni reproduce archivos; cada fuente y sus condiciones deben evaluarse por separado antes de añadir reproducción o redistribución.
 
 ## Referencias estáticas de Film App 5.0.6
 
