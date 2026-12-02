@@ -2,7 +2,7 @@
 
 ## ExampleCatalog — Internet Archive
 
-Estado: implementación inicial de catálogo, correcciones de tipos y parseo aplicadas; CI en cola (run 46825717722), pendiente de prueba dentro de CloudStream.
+Estado: implementación inicial de catálogo, correcciones de tipos, parseo e import del cliente HTTP aplicadas; CI #7 en cola (run 46826069078), pendiente de prueba dentro de CloudStream.
 
 - API de búsqueda oficial: `https://archive.org/advancedsearch.php`.
 - API de metadatos oficial: `https://archive.org/metadata/{identifier}`.
