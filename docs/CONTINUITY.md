@@ -7,15 +7,15 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Rama y estado al 2026-12-02
 
 - Rama autorizada: main.
-- HEAD observado antes de este cierre documental: b2a667c647b69f737544f7e08f88206889a69d10 (documentación; el último código probado por CI es bd056a4f5859adaec232141c8a5a4a9906cecac9). Este commit actualiza el checkpoint final de continuidad.
-- CI #10 (run 46826221163): éxito; artefacto ID 15576974691.
-- CI #11 (run 46826884000): éxito; artefacto ID 15577926934.
-- CI #12 (run 46827126042): éxito para el filtro regional; artefacto ID 15578505670.
-- CI #13–#15: canceladas durante la secuencia de correcciones consecutivas.
-- CI #16 (run 46831345917): falló por un literal de carácter Kotlin con escape no válido; corregido en commit bd056a4f5859adaec232141c8a5a4a9906cecac9.
-- CI #17 (run 46831479807): éxito para commit bd056a4f5859adaec232141c8a5a4a9906cecac9; artefacto ID 15581085183.
-- El ZIP de CI #17 fue descargado e inspeccionado: contiene ExampleCatalog.cs3 y plugins.json. El archivo .cs3 contiene manifest.json y classes.dex; manifiesto: com.sylphra.latino.ExampleCatalogPlugin, versión 2.
-- El filtro regional excluye es-GQ (Guinea Ecuatorial), es-ES, y cualquier idioma sin región latinoamericana explícita.
+- HEAD antes de esta actualización documental: 8e426af487918c4343ee8b0a325efe2ca1daa834.
+- Último commit de código verificado por CI #26: 8e426af487918c4343ee8b0a325efe2ca1daa834.
+- CI #17 (run 46831479807): success para endurecimiento inicial; artefacto ID 15581085183.
+- CI #23 (run 46832930417): fallo por escape Kotlin no válido; corregido.
+- CI #24 (run 46833154074): success; pruebas y build; artefacto ID 15581240922.
+- CI #25 (run 46833423959): fallo de una prueba de licencia que detectó path traversal normalizado.
+- CI #26 (run 46833592567): success; pruebas unitarias, compilación, recolección y subida; artefacto ID 15581138988.
+- El ZIP de CI #26 fue descargado e inspeccionado: contiene ExampleCatalog.cs3 y plugins.json. El .cs3 contiene manifest.json y classes.dex; manifiesto: com.sylphra.latino.ExampleCatalogPlugin, versión 2.
+- La política CatalogPolicy.kt tiene 9 pruebas unitarias automatizadas.
 - No se ha probado instalación ni búsqueda dentro de CloudStream.
 - No existe reproducción de vídeo.
 
@@ -26,7 +26,7 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 - La prioridad es español latinoamericano, no español genérico ni castellano de España.
 - Orden de reproducción futuro: español latinoamericano > inglés > no ofrecer castellano de España como sustituto automático.
 - Solo se acepta una variante latinoamericana cuando los metadatos declaran una región/código inequívoco (por ejemplo, es-419, es-MX, es-AR, es-BO) o una etiqueta explícita equivalente.
-- spa, es, Spanish o «castellano» sin región no prueban variante latinoamericana; es-ES se excluye.
+- spa, es, Spanish o «castellano» sin región no prueban variante latinoamericana; es-ES y es-GQ se excluyen.
 - Internet Archive prefiere códigos MARC21 en language; el filtro regional estricto puede producir pocos o ningún resultado. No se relajará con inferencias.
 - País de producción o país de origen no prueba idioma de doblaje. Metadatos regionales tampoco prueban una pista de audio real.
 - Las referencias del APK Film App 5.0.6 son inventario de investigación, no prueba de endpoints operativos ni permiso de uso.
@@ -37,13 +37,13 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 
 - Estructura Gradle multi-módulo y CI.
 - ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive, limitadas a licencias CC0 1.0/Public Domain Mark 1.0.
-- Filtro de español latinoamericano regional explícito; excluye español genérico y castellano de España.
-- Consultas Lucene escapadas y espacios normalizados.
-- Identificadores validados antes de consultar Metadata API.
-- Licencias validadas por URI HTTPS canónica, host y ruta exactos.
-- Se mantiene validación de licencia e idioma tanto en búsqueda como en ficha.
+- Filtro regional explícito; excluye español genérico, es-ES y es-GQ.
+- CatalogPolicy.kt separa validaciones puras y construcción de consultas.
+- URLs de detalle de archive.org e identificadores validados estrictamente.
+- URI de licencia comparada con ruta raw exacta para rechazar traversal y codificación alternativa.
+- Consultas Lucene escapadas; longitud limitada a 120 caracteres.
+- 9 pruebas unitarias JUnit ejecutadas antes del empaquetado en CI.
 - No se implementa reproducción: loadLinks() devuelve false.
-- Documentación de arquitectura, proveedores, seguridad, pruebas, desarrollo y continuidad actualizada.
 
 ## Historial de CI
 
@@ -56,8 +56,12 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 - CI #11 (run 46826884000): éxito.
 - CI #12 (run 46827126042): éxito.
 - CI #13–#15: canceladas por commits consecutivos.
-- CI #16 (run 46831345917): fallo de compilación por escape de carácter Kotlin; corregido.
-- CI #17 (run 46831479807): éxito; artefacto descargado e inspeccionado.
+- CI #16 (run 46831345917): fallo por escape Kotlin; corregido.
+- CI #17 (run 46831479807): éxito.
+- CI #23 (run 46832930417): fallo por escape Kotlin en CatalogPolicy; corregido.
+- CI #24 (run 46833154074): éxito; pruebas y build.
+- CI #25 (run 46833423959): una prueba falló y reveló normalización de ruta no canónica.
+- CI #26 (run 46833592567): éxito con validación rawPath exacta, pruebas y build.
 
 ## Próximos pasos
 
