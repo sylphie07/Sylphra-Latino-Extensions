@@ -38,3 +38,14 @@
 - Se implementó búsqueda/ficha de Internet Archive con licencias CC0/Public Domain Mark.
 - Se corrigieron imports CloudStream y parseo de campos string/array.
 - No se implementó reproducción.
+
+
+## 2026-12-02 — Preparación de distribución CloudStream
+
+- Se inspeccionaron README, continuidad, workflow de build y configuración Gradle en la rama `main`.
+- HEAD verificado antes de esta actualización: `86d6ce0d3c42e4d88f0963fc44c90f04249501db`.
+- Se confirmó que `plugins.json` no existe en el repositorio fuente; se genera durante `gradle make makePluginsJson` y se recoge en el artefacto CI.
+- La configuración Gradle construye metadatos a partir de `GITHUB_REPOSITORY`, por lo que los artefactos actuales apuntan al repositorio privado de desarrollo y no son suficientes para una instalación pública anónima.
+- Se documentó el manifiesto de CloudStream y la separación propuesta entre fuente privada y distribución pública.
+- Bloqueo: no hay una acción de GitHub disponible en la sesión para crear un repositorio. No se alteró la visibilidad del repositorio privado.
+- No se ha publicado ni probado la instalación en CloudStream.
