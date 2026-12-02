@@ -7,7 +7,7 @@ Desarrollar extensiones independientes de CloudStream, priorizando contenido en 
 ## Rama y estado al 2026-12-02
 
 - Rama autorizada: main.
-- Último HEAD tras documentación: 6ddac00531d526f4bec40b9c472a3bcb8338a0ad.
+- Último HEAD observado antes de esta actualización de continuidad: e31072396469411bffe683c8c6da28071a7303fa (solo documentación posterior al código verificado por CI #12). El commit de esta actualización será el nuevo HEAD de main.
 - CI #10 (run 46826221163): éxito para la dependencia NiceHttp; artefacto ID 15576974691.
 - CI #11 (run 46826884000): éxito para el filtro regional inicial; artefacto ID 15577926934.
 - CI #12 (run 46827126042): éxito para el código regional final del commit 8a3a129d343c8376ebee29b7cf1609503dfc2f22; artefacto ID 15578505670.
