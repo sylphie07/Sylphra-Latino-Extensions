@@ -10,15 +10,15 @@
 ### Cambios aplicados
 - ExampleCatalogProvider.kt: los términos de búsqueda ahora escapan operadores y caracteres especiales de Lucene y normalizan espacios de control.
 - ExampleCatalogProvider.kt: el identificador antes de consultar Metadata API se limita a caracteres alfanuméricos, guion y guion bajo, máximo 80 caracteres.
-- ExampleCatalogProvider.kt: la licencia ahora exige URI HTTPS de creativecommons.org, sin userinfo/puerto/query/fragmento y con ruta exacta CC0 1.0 o Public Domain Mark 1.0. Esto evita aceptar coincidencias de texto dentro de URLs ajenas.
+- ExampleCatalogProvider.kt: la licencia ahora exige URI HTTPS de creativecommons.org, sin credenciales, puerto, query ni fragmento y con ruta exacta CC0 1.0 o Public Domain Mark 1.0.
 - README.md, docs/ARCHITECTURE.md y docs/PROVIDERS.md actualizados con el endurecimiento y la limitación de idioma MARC21.
 - Se mantiene loadLinks() = false: el proveedor sigue siendo solo catálogo/metadata.
 
-### Estado de verificación
-- CI #12 (run 46827126042): éxito para la implementación regional anterior.
-- CI #13–#15: ejecuciones canceladas al encadenar correcciones antes de terminar la compilación.
-- CI #16 (run 46831345917): falló al compilar por un literal de carácter Kotlin con secuencia de escape no válida en la función de escape Lucene (línea 103). Se corrigió el literal para representar una sola barra invertida.
-- CI #17 (run 46831479807): pendiente para el commit de corrección bd056a4f5859adaec232141c8a5a4a9906cecac9.
+### Verificación
+- CI #12 (run 46827126042): success para la implementación regional anterior.
+- CI #13–#15: ejecuciones canceladas durante la secuencia de correcciones consecutivas.
+- CI #16 (run 46831345917): falló por un literal de carácter Kotlin con secuencia de escape no válida en la función de escape Lucene (línea 103). Se corrigió el literal para representar una sola barra invertida.
+- CI #17 (run 46831479807): success para commit bd056a4f5859adaec232141c8a5a4a9906cecac9. Artefacto ID 15581085183 descargado e inspeccionado: ExampleCatalog.cs3 y plugins.json; dentro del .cs3 están manifest.json y classes.dex.
 - No se ha probado instalación en CloudStream, búsqueda real ni pistas de audio.
 - No se ha implementado reproducción ni fallback de audio inglés.
 
