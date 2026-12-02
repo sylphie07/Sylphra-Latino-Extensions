@@ -5,10 +5,11 @@ Repositorio privado para desarrollar extensiones de CloudStream centradas en con
 ## Estado actual
 
 - Estructura Gradle multi-módulo y CI configuradas.
-- CI #10, #11 y #12 terminaron correctamente; CI #13 y #14 se cancelaron durante correcciones consecutivas.
-- Se endurecieron las consultas Lucene, la validación de licencias y la validación de identificadores en el proveedor Internet Archive. La compilación de esta revisión está pendiente.
+- CI #17 terminó correctamente para el endurecimiento del proveedor: https://github.com/sylphie07/Sylphra-Latino-Extensions/actions/runs/46831479807.
+- El artefacto CI #17 fue inspeccionado: contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
 - ExampleCatalog implementa búsqueda y fichas de películas de Internet Archive con licencia CC0/Public Domain Mark y metadatos regionales explícitos de español latinoamericano.
 - El filtro no considera spa o «Spanish» genérico como español latino; tampoco acepta es-ES ni variantes fuera de Latinoamérica.
+- Se endurecieron la consulta Lucene, la validación de URI de licencia y la validación de identificadores.
 - No hay reproducción de vídeo implementada ni pruebas de instalación/búsqueda dentro de CloudStream.
 
 ## Preferencia de idioma
