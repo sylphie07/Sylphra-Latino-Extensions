@@ -57,9 +57,25 @@ class ExampleCatalogProvider : MainAPI() {
         stringValues(key).joinToString(" ").ifBlank { optString(key).takeIf { it != "null" }.orEmpty() }
 
     private fun isAllowedLicense(values: List<String>): Boolean {
-        return values.any { value ->
-            val normalized = value.lowercase()
-            allowedLicenseFragments.any(normalized::contains)
+        return values.any { raw ->
+            val candidate = raw.trim()
+            try {
+                val uri = java.net.URI(candidate).normalize()
+                val host = uri.host?.lowercase()
+                val path = uri.path?.trimEnd('/')
+                uri.scheme.equals("https", ignoreCase = true) &&
+                    host == "creativecommons.org" &&
+                    uri.userInfo == null &&
+                    uri.port == -1 &&
+                    uri.query == null &&
+                    uri.fragment == null &&
+                    allowedLicenseFragments.any { allowed ->
+                        val allowedUri = java.net.URI(allowed)
+                        path == allowedUri.path.trimEnd('/')
+                    }
+            } catch (_: Exception) {
+                false
+            }
         }
     }
 
@@ -84,8 +100,16 @@ class ExampleCatalogProvider : MainAPI() {
         }
     }
 
+    private fun escapeLucenePhrase(value: String): String = buildString {
+        value.trim().forEach { character ->
+            if (character in "+-!(){}[]^\"~*?:\\/") append('\\')
+            append(character)
+        }
+    }
+
     private fun searchUrl(query: String): String {
-        val safeQuery = query.replace("\\", " ").replace("\"", " ").trim()
+        val safeQuery = escapeLucenePhrase(query)
+        if (safeQuery.isBlank()) return ""
         // No se filtra por language:spa: podría ocultar registros regionales.
         // La variante latinoamericana se valida después, con fail-closed.
         val lucene = "mediatype:movies AND " +
@@ -132,7 +156,7 @@ class ExampleCatalogProvider : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse? {
         val identifier = url.substringBefore('?').substringAfterLast('/').trim()
-        if (identifier.isBlank() || identifier.contains("..")) return null
+        if (identifier.length !in 1..80 || !identifier.matches(Regex("[A-Za-z0-9_-]+"))) return null
 
         return try {
             val metadata = JSONObject(app.get("$mainUrl/metadata/$identifier").text)
