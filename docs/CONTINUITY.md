@@ -4,8 +4,8 @@
 
 Repositorio: `sylphie07/Sylphra-Latino-Extensions`  
 Visibilidad: privado  
-Rama predeterminada: `main`  
-Estado Git al iniciar: vacío, sin commits ni archivos.
+Rama: `main`  
+Último commit conocido: `6715d35aeb4982faa953ff38a186788ca95dc856`
 
 ## Objetivo
 
@@ -21,16 +21,28 @@ Crear un repositorio de extensiones CloudStream modular, con preferencia por esp
 
 ## Cambios aplicados
 
-Inicialización documental en el primer commit. No hay código de aplicación ni workflows todavía.
+- Se añadieron `settings.gradle.kts`, `build.gradle.kts` y `gradle.properties`.
+- Se añadió el módulo `ExampleCatalog` con un proveedor de demostración vacío y registro mediante `CloudstreamPlugin`.
+- Se añadió `.github/workflows/build.yml` para compilar y cargar artefactos como workflow artifact.
+- Se añadió `docs/BUILD_AND_TESTING.md`.
+- La CI se ejecuta en GitHub Actions; run #1 está en estado queued en la última consulta.
+
+## Limitaciones conocidas
+
+- El proveedor de demostración no realiza búsquedas ni devuelve medios.
+- No hay aún un `.cs3` verificado.
+- El workflow no publica a una rama pública; el repositorio sigue privado y el resultado se conserva como artefacto de Actions.
+- No se ha añadido Gradle Wrapper; CI instala Gradle 8.9.
+- La compatibilidad debe confirmarse con la versión instalada de CloudStream después de compilar.
 
 ## Próximos pasos
 
-1. Verificar la plantilla y versión actual del SDK de extensiones CloudStream.
-2. Seleccionar un proveedor autorizado para la primera integración.
-3. Crear módulo mínimo de prueba y configuración Gradle.
-4. Añadir GitHub Actions para compilar y validar.
-5. Registrar cada resultado en `DEVELOPMENT_LOG.md`.
+1. Esperar y revisar la primera ejecución de Actions.
+2. Corregir errores de Gradle/Kotlin si aparecen.
+3. Obtener el primer `.cs3` y comprobar que CloudStream lo reconoce.
+4. Elegir una API o biblioteca multimedia con autorización clara para la primera integración real.
+5. Añadir pruebas de catálogo e idioma latino y documentar resultados.
 
 ## Último commit
 
-Se completará después de crear el primer commit del repositorio.
+`6715d35aeb4982faa953ff38a186788ca95dc856` — scaffold y CI.
