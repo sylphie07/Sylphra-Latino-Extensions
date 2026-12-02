@@ -17,7 +17,8 @@
 ### Estado de verificación
 - CI #12 (run 46827126042): éxito para la implementación regional anterior.
 - CI #13–#15: ejecuciones canceladas al encadenar correcciones antes de terminar la compilación.
-- CI #16 (run 46831345917): en ejecución para el último cambio de código, commit a066378167b0d3055a71164ed4d16e213c71477b. En el momento de este registro, Gradle estaba configurándose; el paso de compilación aún no había comenzado.
+- CI #16 (run 46831345917): falló al compilar por un literal de carácter Kotlin con secuencia de escape no válida en la función de escape Lucene (línea 103). Se corrigió el literal para representar una sola barra invertida.
+- CI #17 (run 46831479807): pendiente para el commit de corrección bd056a4f5859adaec232141c8a5a4a9906cecac9.
 - No se ha probado instalación en CloudStream, búsqueda real ni pistas de audio.
 - No se ha implementado reproducción ni fallback de audio inglés.
 
