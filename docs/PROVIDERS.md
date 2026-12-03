@@ -47,3 +47,17 @@ Las referencias siguientes se extrajeron estáticamente del APK. No se ha observ
 - No se desarrollarán extractores para contenido protegido sin autorización del proveedor o titular.
 - Se podrán implementar conectores para APIs oficiales, contenido de dominio público, bibliotecas propias y servicios con permiso explícito.
 - Registrar documentación oficial, alcance de licencia, endpoints permitidos, variante regional declarada y pruebas reproducibles por cada proveedor.
+
+
+## Decisión técnica — 2026-12-03
+
+El test real en CloudStream cargó el proveedor y ejecutó búsquedas de prueba, pero no obtuvo respuestas. La causa probable está identificada: Internet Archive suele registrar el idioma con códigos MARC21 genéricos como "spa", mientras CatalogPolicy exige una variante regional explícita. No se relajará el filtro a "spa", porque no permite distinguir audio latino de castellano.
+
+Estrategia elegida:
+1. Migrar el catálogo principal a la API oficial de TMDB para búsqueda, fichas, imágenes, temporadas y episodios. La localización es-MX puede ofrecer metadatos en español latino, pero no demuestra que exista doblaje latino.
+2. Mantener Internet Archive como proveedor secundario para registros con idioma regional explícito y disponibilidad/derechos verificables.
+3. Tratar las referencias extraídas del APK Film App como pistas de investigación, no como endpoints activos ni permiso de reutilización. No se implementarán extractores de reproducción para dominios de terceros sin autorización verificable.
+4. Implementar reproducción únicamente con fuentes autorizadas, APIs oficiales, bibliotecas propias o contenido de dominio público/licenciado.
+5. Preservar la preferencia: audio latino primero, inglés después; nunca inferir idioma de audio a partir del país de producción o del idioma de la sinopsis.
+
+TMDB API oficial: https://developer.themoviedb.org/docs. Estado: propuesta, aún no implementada. Requiere una credencial API configurada como secreto, nunca hardcodeada ni publicada en el plugin. TMDB aporta metadatos, no enlaces de reproducción.
