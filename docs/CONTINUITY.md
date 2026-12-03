@@ -108,3 +108,12 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Se restauró `CatalogPolicy.kt` desde el último commit previamente verificado (#26), retirando únicamente la lista/función de licencias y la cláusula `licenseurl` de la consulta/campos.
 - Commit correctivo: `d66379b9f90924a1bcccecd0b17f3e8603a7da18`.
 - La validación regional y el escape Lucene quedan restaurados; compilación/pruebas del commit correctivo aún no verificadas por CI.
+
+
+## Corrección adicional de CatalogPolicy — 2026-12-03
+
+- Revisión del estado real de `main` detectó que el commit correctivo anterior `d66379b` seguía sin incluir `isLatinAmericanSpanish()` ni `escapeLucenePhrase()`; por tanto, no corregía el error de compilación.
+- Se reconstruyó `CatalogPolicy.kt` desde el último archivo verificado por CI #26, retirando solo `allowedLicensePaths`, `isAllowedLicense()`, el fragmento Lucene de licencia y el campo `licenseurl`.
+- Se conservaron las funciones de validación regional, escape Lucene, validación de identificadores y validación de URL canónica.
+- Commit aplicado: `0ac961b685bc948098a89c6d361d0fd05f2d8b5b`.
+- CI asociado: run `47185822012`, estado queued al registrar esta nota. No hay resultado de compilación todavía.
