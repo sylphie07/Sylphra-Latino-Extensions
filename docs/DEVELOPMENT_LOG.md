@@ -148,3 +148,11 @@
 - Cambio aplicado en commit `df2d774ab827c4100e0b5c905e99b6054e562ab3`: importar `logError`, registrar la excepción y lanzar `ErrorLoadingException` con mensaje diagnóstico en lugar de devolver null silenciosamente.
 - Este cambio es diagnóstico, no una corrección confirmada de la petición TMDB. Pendiente: CI, nueva instalación y captura del error detallado/log de CloudStream.
 - No se ha probado directamente el token ni se debe solicitar al usuario que lo comparta. TMDB documenta Bearer token en la cabecera Authorization para API v3.
+
+
+## Corrección URL temporadas TMDB — 2026-12-03
+
+- El test de CloudStream ya supera la búsqueda y falla en `load()` con `Expected URL scheme 'http' or 'https' but no scheme was found for com.sy...`.
+- Causa raíz confirmada en `ExampleCatalogProvider.kt`: la interpolación Kotlin `"$CatalogPolicy.API_BASE/..."` interpreta `$CatalogPolicy` como el objeto y produce una cadena con el nombre de clase en vez de la base URL.
+- Corrección aplicada en commit `51c4eeb4d99952e003ff8f4e52f186bd744b979c`: cambiar a `"${CatalogPolicy.API_BASE}/..."`.
+- Pendiente CI, actualizar el `.cs3` y probar carga de series/temporadas. Aún no se ha verificado en ejecución.
