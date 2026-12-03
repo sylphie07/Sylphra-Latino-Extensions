@@ -1,13 +1,12 @@
-version = 2
+version = 3
 
 cloudstream {
-    description = "Catálogo de películas de Internet Archive con licencia CC0 o Public Domain Mark y metadatos de idioma español. Solo metadatos; sin reproducción."
+    description = "Catálogo de películas y series mediante TMDB. Metadatos localizados en español latinoamericano; no verifica pistas de audio ni incluye reproducción."
     authors = listOf("Sylphra")
     status = 3
-    tvTypes = listOf("Movie")
+    tvTypes = listOf("Movie", "TvSeries")
     language = "es"
 }
-
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
