@@ -2,6 +2,7 @@ package com.sylphra.latino
 
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.app
+import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import org.json.JSONObject
 
@@ -128,8 +129,11 @@ class ExampleCatalogProvider : MainAPI() {
                     this.tags = genres
                 }
             }
-        } catch (_: Exception) {
-            null
+        } catch (e: Exception) {
+            // Preserve the actual HTTP/JSON failure in CloudStream logs instead of
+            // silently converting every TMDB error into a generic null response.
+            logError(e)
+            throw ErrorLoadingException("TMDB detail request failed: ${e.message ?: e::class.simpleName}")
         }
     }
 
