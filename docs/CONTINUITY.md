@@ -171,3 +171,11 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Causa raíz confirmada: interpolación Kotlin incorrecta `$CatalogPolicy.API_BASE` en URL de temporadas.
 - Cambio aplicado en `ExampleCatalogProvider.kt`, commit `51c4eeb4d99952e003ff8f4e52f186bd744b979c`, ahora usa `${CatalogPolicy.API_BASE}`.
 - Estado: código corregido, CI y prueba real pendientes. No publicar nuevo `.cs3` hasta CI exitoso.
+
+## Continuidad — paquete CI #41 publicado — 2026-12-03
+
+- CI #41 del commit 51c4eeb4d99952e003ff8f4e52f186bd744b979c finalizó correctamente.
+- Usuario subió ExampleCatalog.cs3 al repo público. Verificación exacta: Git blob SHA remoto 27609bbbce78f82449813a371100b3f0a7fc7114, coincide con CI #41; tamaño 16.721 bytes.
+- SHA-256: c362c0834e0ca9d913b3738e09925ac2bfe4090e32613a626c9e303273310edc.
+- Manifiesto público plugins-20261203.json actualizado con hash/tamaño correctos, commit c41bab3eef5069fdeb07d3e5ea20c0b36563bc53; repo.json sigue apuntando a ese manifiesto.
+- Código de corrección de URL temporadas ya compilado; falta validación en CloudStream. Próximo paso: refrescar repo, actualizar plugin y ejecutar test. No afirmar carga de temporadas correcta hasta prueba real.
