@@ -79,3 +79,12 @@
 ### Verificación
 - Cambios escritos en `main`; CI posterior y prueba real en CloudStream pendientes.
 - No afirmar que la nueva versión está instalada o que el catálogo ya devuelve resultados hasta completar esas pruebas.
+
+
+## 2026-12-03 — Corrección del fallo CI #30
+
+- Diagnóstico: CI #30 falló en `:ExampleCatalog:compileDebugKotlin` y `:ExampleCatalog:compileReleaseKotlin` porque `CatalogPolicy.kt` ya no contenía `escapeLucenePhrase()`; además faltaba `isLatinAmericanSpanish()`, que seguía siendo invocada por el proveedor.
+- Causa: una edición por sustitución demasiado amplia eliminó funciones no relacionadas con la política de licencias.
+- Solución aplicada: restaurar el archivo desde el último commit CI-success `8e426af487918c4343ee8b0a325efe2ca1daa834`, retirar solo `allowedLicensePaths`, `isAllowedLicense()`, la cláusula Lucene de licencias y el campo `licenseurl`.
+- Commit correctivo: `d66379b9f90924a1bcccecd0b17f3e8603a7da18`.
+- Estado: cambios publicados en `main`; falta CI posterior para confirmar compilación y pruebas.
