@@ -179,3 +179,18 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - SHA-256: c362c0834e0ca9d913b3738e09925ac2bfe4090e32613a626c9e303273310edc.
 - Manifiesto público plugins-20261203.json actualizado con hash/tamaño correctos, commit c41bab3eef5069fdeb07d3e5ea20c0b36563bc53; repo.json sigue apuntando a ese manifiesto.
 - Código de corrección de URL temporadas ya compilado; falta validación en CloudStream. Próximo paso: refrescar repo, actualizar plugin y ejecutar test. No afirmar carga de temporadas correcta hasta prueba real.
+
+
+## Acceso temporal público — 2026-12-03
+
+- El usuario confirmó que cambió temporalmente a público el repositorio fuente `sylphie07/Sylphra-Latino-Extensions` para permitir revisión directa.
+- Verificación GitHub: `private=false`, rama predeterminada `main`; única rama visible `main`.
+- HEAD inspeccionado: `84932c46d333f8a9c89d113719d26790eddfc637`.
+- Últimos commits: dos commits documentales de verificación de CI #41; último cambio de código relevante: `51c4eeb4d99952e003ff8f4e52f186bd744b979c`, que corrige la interpolación de la URL de temporadas.
+- CI #41 (run `47206703825`) completado con `success` para ese commit. No hay ejecución posterior de código; commits de documentación no disparan el workflow por `paths-ignore`.
+- Se inspeccionaron continuidad, registro de desarrollo, arquitectura, proveedores, seguridad, compilación, proveedor Kotlin, configuración Gradle, settings TMDB y workflow.
+- Estado real: TMDB implementa búsqueda, fichas y episodios; `loadLinks()` sigue devolviendo `false`. No hay proveedor de reproducción.
+- `data` para películas es la URL de detalle TMDB; para episodios usa `tmdbId|seasonNumber|episodeNumber|episodeId`.
+- La configuración activa de token se guarda localmente en CloudStream; no pedir al usuario que comparta el token.
+- La inspección de los archivos activos no sustituye una auditoría completa del historial Git. Antes de volver a privado, revisar también historial por secretos, Actions logs/artifacts y cualquier dato personal.
+- No se modificó código en esta revisión. Próximo paso: decidir la integración de fuentes de reproducción con autorización verificable; no alterar el catálogo TMDB estable.
