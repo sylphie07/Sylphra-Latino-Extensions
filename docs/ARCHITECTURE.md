@@ -1,56 +1,42 @@
 # Arquitectura
 
 ## Objetivo
-
-Desarrollar extensiones independientes de CloudStream priorizando contenido en español latinoamericano. El español genérico no se considerará latino por defecto y no se priorizará el castellano de España.
+Extensión independiente de CloudStream para catálogo de películas y series con metadatos localizados en español latinoamericano. El proyecto no está afiliado a TMDB ni a Film App.
 
 ## Capas
+1. **Catálogo y búsqueda:** API oficial TMDB.
+2. **Metadatos:** títulos, sinopsis, imágenes, fechas y géneros.
+3. **Episodios:** temporadas y episodios de series mediante endpoints oficiales TMDB.
+4. **Preferencias de idioma:** metadatos solicitados en es-MX. Esto localiza textos y no demuestra idioma de doblaje ni pistas disponibles.
+5. **Reproducción:** no implementada. loadLinks() devuelve false.
 
-1. **Catálogo:** descubrimiento, búsqueda y fichas.
-2. **Política de catálogo:** validación pura de idioma, identificadores, URLs y consultas.
-3. **Metadatos:** títulos, identificadores, sinopsis, imágenes, fechas y puntuaciones.
-4. **Episodios:** temporadas, episodios y orden.
-5. **Reproducción:** integración con fuentes autorizadas y compatibles con CloudStream.
-6. **Preferencias de idioma:** selección de pistas reales según el orden preferido.
+## TMDB
+- API base: https://api.themoviedb.org/3.
+- Búsqueda: /search/multi con include_adult=false y language=es-MX.
+- Fichas: /movie/{id} y /tv/{id}.
+- Episodios: /tv/{id}/season/{season_number}.
+- Imágenes: https://image.tmdb.org/t/p/w500/.
+- Autenticación: TMDB API Read Access Token en cabecera Bearer.
+- El token se configura desde los ajustes del plugin y se guarda localmente en SharedPreferences. No se incluye en Git, en el artefacto ni en el código.
+- TMDB proporciona metadatos, no enlaces de reproducción ni confirmación de pistas de audio.
+- El parámetro es-MX no filtra ni certifica doblaje latinoamericano.
 
-## Política regional y de reproducción
+## Política de idioma
+- Interfaz y metadatos solicitados en es-MX.
+- No presentar el idioma de sinopsis/título como prueba de pista de audio.
+- La prioridad de audio futuro será español latino > inglés. El castellano de España no será sustituto automático.
+- Solo se podrá aplicar esta prioridad cuando una fuente de reproducción exponga las pistas reales.
 
-Orden de preferencia cuando la fuente permita verificar las pistas disponibles:
+## Seguridad y pruebas
+- Los IDs TMDB deben ser enteros positivos.
+- Las URL de detalle se validan contra host, ruta y locale esperados.
+- Las rutas de imágenes solo aceptan paths relativos que comienzan por / y rechazan traversal.
+- Consultas vacías o mayores de 120 caracteres se rechazan.
+- CatalogPolicy.kt no depende de Android/CloudStream y tiene pruebas JUnit.
+- GitHub Actions ejecuta :ExampleCatalog:test antes de compilar y empaquetar.
 
-1. Español latinoamericano.
-2. Inglés.
-3. El castellano de España no se ofrece como sustituto automático; si solo existe esa pista y no hay audio latino ni inglés, se considera no disponible para esta preferencia.
-
-- Aceptar metadatos regionales explícitos (por ejemplo, es-419, es-MX, es-AR, es-BO) o etiquetas inequívocas.
-- No tratar spa, es, Spanish ni «castellano» sin región como prueba de español latino.
-- Excluir es-ES y es-GQ del catálogo latino.
-- La región de producción o el país de origen no prueban el idioma del doblaje.
-- Los metadatos regionales no prueban la existencia de una pista de audio; antes de prometer audio latino se debe verificar la pista real.
-- Si la variante regional no puede verificarse, no etiquetar el contenido como latino.
-- El fallback al inglés requiere que el proveedor/reproductor pueda identificar una pista inglesa real; no debe inferirse por el idioma original del título.
-
-## Integración Internet Archive
-
-- La búsqueda usa Advanced Search y la ficha usa Metadata API.
-- No se admiten credenciales, puertos explícitos, query strings, fragmentos ni rutas alternativas en URI de licencia.
-- Se escapan caracteres especiales Lucene y se normalizan espacios en la frase de búsqueda; las consultas vacías o mayores a 120 caracteres se rechazan.
-- Se valida el identificador (1–80 caracteres alfanuméricos, guion o guion bajo) antes de usarlo.
-- La URL de detalle debe ser HTTPS en archive.org y coincidir exactamente con /details/{identifier}; se rechazan otros hosts, puertos, query, fragmentos y rutas manipuladas.
-- Internet Archive recomienda códigos MARC21 en el campo language; normalmente son genéricos y no regionales. El filtro latino estricto puede producir pocos o ningún resultado. No se sustituye por inferencia geográfica.
-- El proveedor solo presenta metadatos; loadLinks() devuelve false. Quitar el filtro de licencia no certifica que los archivos de terceros sean de libre distribución.
-
-## Pruebas automatizadas
-
-CatalogPolicy.kt no depende de Android ni de CloudStream. CatalogPolicyTest.kt cubre idioma regional, exclusiones, identificadores, URLs, escape Lucene y límites de consulta; verifica que la consulta no imponga filtro de licencia. GitHub Actions ejecuta :ExampleCatalog:test antes de empaquetar el plugin.
-
-## Estado verificado
-
-- CI #26 (run 46833592567) terminó con success para el código de commit 8e426af487918c4343ee8b0a325efe2ca1daa834.
-- En CI #26 pasaron las pruebas unitarias y los pasos de compilación, recolección y subida del artefacto.
-- El artefacto #26 contiene ExampleCatalog.cs3 y plugins.json; el .cs3 contiene manifest.json y classes.dex.
-- La instalación en CloudStream, la búsqueda real y las pistas de audio aún no están probadas.
-- No hay reproducción ni proveedor externo de vídeo implementado.
-
-## Próxima implementación
-
-Validar instalación y búsqueda en CloudStream. Después, evaluar APIs públicas y fuentes autorizadas que expongan variante regional y pistas de audio verificables. Mantener la reproducción fuera del alcance hasta confirmar derechos y enlaces directos permitidos.
+## Estado
+- Internet Archive fue retirado del código y de la configuración del módulo.
+- TMDB está implementado como catálogo de metadatos para películas y series.
+- Requiere configurar el API Read Access Token en los ajustes del plugin.
+- Reproducción y verificación de audio aún no implementadas.
