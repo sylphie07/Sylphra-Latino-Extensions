@@ -156,3 +156,12 @@
 - Causa raíz confirmada en `ExampleCatalogProvider.kt`: la interpolación Kotlin `"$CatalogPolicy.API_BASE/..."` interpreta `$CatalogPolicy` como el objeto y produce una cadena con el nombre de clase en vez de la base URL.
 - Corrección aplicada en commit `51c4eeb4d99952e003ff8f4e52f186bd744b979c`: cambiar a `"${CatalogPolicy.API_BASE}/..."`.
 - Pendiente CI, actualizar el `.cs3` y probar carga de series/temporadas. Aún no se ha verificado en ejecución.
+
+## Publicación CI #41 — 2026-12-03
+
+- El usuario confirmó que subió ExampleCatalog.cs3 de CI #41 al repositorio público Sylphra-Latino-Extensions-Repo.
+- Verificación binaria mediante Git blob SHA: remoto 27609bbbce78f82449813a371100b3f0a7fc7114, coincide exactamente con el artefacto local CI #41; tamaño 16.721 bytes.
+- SHA-256 del artefacto: c362c0834e0ca9d913b3738e09925ac2bfe4090e32613a626c9e303273310edc.
+- Actualizado plugins-20261203.json en el repositorio público con hash y tamaño correctos. Commit público c41bab3eef5069fdeb07d3e5ea20c0b36563bc53.
+- repo.json verificado: continúa apuntando a plugins-20261203.json.
+- Pendiente: usuario refresca repositorio en CloudStream, actualiza ExampleCatalog y vuelve a ejecutar test de carga.
