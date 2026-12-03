@@ -88,3 +88,13 @@
 - Solución aplicada: restaurar el archivo desde el último commit CI-success `8e426af487918c4343ee8b0a325efe2ca1daa834`, retirar solo `allowedLicensePaths`, `isAllowedLicense()`, la cláusula Lucene de licencias y el campo `licenseurl`.
 - Commit correctivo: `d66379b9f90924a1bcccecd0b17f3e8603a7da18`.
 - Estado: cambios publicados en `main`; falta CI posterior para confirmar compilación y pruebas.
+
+
+## 2026-12-03 — Reparación completa de CatalogPolicy
+
+- Auditoría posterior del commit `d66379b` encontró que el archivo aún no definía `isLatinAmericanSpanish()` ni `escapeLucenePhrase()`, aunque el proveedor y buildSearchUrl() las invocaban.
+- Se comparó con la versión CI-success del commit `8e426af` y se reconstruyó el archivo conservando todos los helpers no relacionados con licencias.
+- Se retiraron únicamente la allowlist de licencias, el validador isAllowedLicense(), la condición licenseurl de Lucene y el campo licenseurl de la respuesta.
+- Se verificó en el contenido enviado que las funciones regional y Lucene existen y no quedan referencias a licenseurl/isAllowedLicense en CatalogPolicy.kt.
+- Commit: `0ac961b685bc948098a89c6d361d0fd05f2d8b5b`.
+- CI run `47185822012` fue creado automáticamente y estaba queued en el momento de esta actualización. Resultado pendiente.
