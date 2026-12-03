@@ -152,3 +152,14 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Corregido: `maxLines = 1` y el import explícito.
 - Commits aplicados: a68f5c01275b3385c9390113080655cc023e0cb7 y 241f2221430a68414eae9b0e128aca7c12aafeb2.
 - Pendiente: inspeccionar el CI disparado por el segundo commit. No hay todavía evidencia de compilación correcta.
+
+
+## Diagnóstico pendiente de carga TMDB — 2026-12-03
+
+- Estado de partida verificado: rama autorizada `main`, HEAD `aab9c31c4e307b2c251f8e4a090722d74492c43e`; CI #39 (`47191143188`) success para commit `241f2221430a68414eae9b0e128aca7c12aafeb2`. Los commits posteriores inmediatos solo documentaron el CI #37.
+- El usuario instaló ExampleCatalog v3, configuró el API Read Access Token y CloudStream sigue reportando `Returned null loadResponse` en URLs `/3/tv/{id}?language=es-MX`.
+- Revisión del código: URL generada por `CatalogPolicy.detailsUrl()` coincide con la expresión regular de `load()`; el bloque catch silencioso convertía cualquier excepción HTTP, autenticación o parseo en null sin diagnóstico.
+- Cambio aplicado: commit `df2d774ab827c4100e0b5c905e99b6054e562ab3` registra excepción con `logError(e)` y lanza `ErrorLoadingException` con mensaje para diagnóstico. No afirmar que corrige la causa raíz.
+- CI disparado por el commit de diagnóstico: pendiente de resultado.
+- Próximo paso: esperar CI success, publicar el nuevo `.cs3` y pedir al usuario ejecutar Test; recopilar el error detallado sin exponer el token. Si la respuesta es HTTP 401, comprobar token Read Access y regenerarlo si fue expuesto; si 404, revisar ID/ruta; si 429/5xx, tratar rate limit/servicio. Nunca registrar cabeceras Authorization.
+- No cambiar arquitectura ni modificar el manifiesto público hasta tener diagnóstico HTTP real.
