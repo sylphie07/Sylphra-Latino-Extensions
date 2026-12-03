@@ -165,3 +165,15 @@
 - Actualizado plugins-20261203.json en el repositorio público con hash y tamaño correctos. Commit público c41bab3eef5069fdeb07d3e5ea20c0b36563bc53.
 - repo.json verificado: continúa apuntando a plugins-20261203.json.
 - Pendiente: usuario refresca repositorio en CloudStream, actualiza ExampleCatalog y vuelve a ejecutar test de carga.
+
+
+## Revisión del repositorio tras hacerlo público — 2026-12-03
+
+- Usuario confirmó que el repositorio fuente quedó público temporalmente para revisión.
+- Se verificó visibilidad pública, rama única `main`, HEAD `84932c46d333f8a9c89d113719d26790eddfc637`.
+- Se inspeccionaron documentos técnicos, proveedor principal, configuración Gradle, settings TMDB y workflow CI.
+- Se confirmó que CI #41 (run `47206703825`) terminó `success` para el commit de código `51c4eeb4d99952e003ff8f4e52f186bd744b979c`.
+- Confirmación del estado funcional: búsqueda/fichas/temporadas/episodios TMDB implementados; `loadLinks()` retorna `false` y no hay reproducción.
+- Formatos de `data`: película = URL de detalle TMDB; episodio = `tmdbId|seasonNumber|episodeNumber|episodeId`.
+- No se aplicaron cambios de código. La visibilidad pública se mantiene a decisión del usuario.
+- Advertencia: revisar historial completo y artefactos/logs antes de volver a privado; revisar solo archivos actuales no garantiza que no existan secretos históricos.
