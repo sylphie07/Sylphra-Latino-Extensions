@@ -37,3 +37,9 @@ CatalogPolicyTest.kt cubre:
 
 ## Historial anterior
 - CI #31 (run 47185822012): success para el proveedor anterior basado en Internet Archive. Ese resultado no valida el código TMDB posterior.
+
+
+## Actualización CI — 2026-12-03
+- El CI #37 terminó en failure al compilar Kotlin; los tests y el empaquetado no se ejecutaron.
+- Se corrigieron dos errores de compilación en ExampleCatalogPlugin.kt y ExampleCatalogProvider.kt.
+- La nueva ejecución tras estos commits queda pendiente de verificación.
