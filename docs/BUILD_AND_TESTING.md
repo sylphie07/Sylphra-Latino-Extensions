@@ -51,3 +51,9 @@ CatalogPolicyTest.kt contiene 9 pruebas unitarias que cubren:
 ## Limitaciones
 
 La CI demuestra que las pruebas automatizadas, compilación y empaquetado pasaron. No prueba que el plugin se instale, que la API responda como se espera, que existan resultados regionales ni que los archivos tengan audio latino. Internet Archive prefiere códigos MARC21 en language, que suelen ser genéricos; el filtro regional estricto puede dar cero resultados. El fallback al inglés aún no está implementado: depende de un proveedor/reproductor futuro que pueda enumerar pistas.
+
+
+## Corrección en curso — 2026-12-03
+
+- Commit `0ac961b685bc948098a89c6d361d0fd05f2d8b5b`: se restauraron los helpers de filtro regional y escape Lucene en CatalogPolicy.kt, retirando solo la lógica de licencia.
+- CI run `47185822012`: queued al registrar esta actualización; la corrección aún no está verificada por compilación ni pruebas.
