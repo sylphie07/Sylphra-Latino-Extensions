@@ -4,64 +4,42 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class CatalogPolicyTest {
-    @Test fun acceptsExplicitLatinAmericanLocales() {
-        listOf("es-419", "es-MX", "es_AR", "es-BO", "es-PE", "es-CL").forEach {
-            assertTrue("Expected acceptance for $it", CatalogPolicy.isLatinAmericanSpanish(listOf(it)))
-        }
-    }
-
-    @Test fun acceptsExplicitLatinAmericanLabels() {
-        listOf("Latin American Spanish", "Español latinoamericano", "espanol de latinoamerica").forEach {
-            assertTrue("Expected acceptance for $it", CatalogPolicy.isLatinAmericanSpanish(listOf(it)))
-        }
-    }
-
-    @Test fun rejectsGenericOrNonLatinSpanish() {
-        listOf("spa", "es", "Spanish", "es-ES", "es-GQ", "Castilian").forEach {
-            assertFalse("Expected rejection for $it", CatalogPolicy.isLatinAmericanSpanish(listOf(it)))
-        }
-    }
-
-    @Test fun validatesIdentifiers() {
-        assertTrue(CatalogPolicy.isValidIdentifier("movie_2024-01"))
-        assertFalse(CatalogPolicy.isValidIdentifier(""))
-        assertFalse(CatalogPolicy.isValidIdentifier("../other"))
-        assertFalse(CatalogPolicy.isValidIdentifier("contains/slash"))
-        assertFalse(CatalogPolicy.isValidIdentifier("x".repeat(81)))
-    }
-
-    @Test fun extractsIdentifierOnlyFromCanonicalDetailsUrls() {
-        assertEquals("movie_2024", CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/movie_2024"))
-        assertEquals("movie-2024", CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/movie-2024/"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("http://archive.org/details/movie"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://evil.example/details/movie"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org.evil.example/details/movie"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://user@archive.org/details/movie"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/movie?next=other"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/a%2Fb"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org:443/details/movie"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/details/../movie"))
-        assertNull(CatalogPolicy.identifierFromDetailsUrl("https://archive.org/metadata/movie"))
-    }
-
-    @Test fun escapesLuceneOperatorsInsideUserQuery() {
-        val escaped = CatalogPolicy.escapeLucenePhrase("title:(test) +film \\path")
-        assertEquals("title\\:\\(test\\) \\+film \\\\path", escaped)
-    }
-
-    @Test fun normalizesSearchWhitespaceAndBuildsEncodedQuery() {
-        val url = CatalogPolicy.buildSearchUrl("  blue   movie  ", "https://archive.org")!!
-        assertTrue(url.startsWith("https://archive.org/advancedsearch.php?q="))
-        assertTrue(url.contains("&rows=50&page=1&output=json"))
-        val decodedQuery = java.net.URLDecoder.decode(url.substringAfter("?q=").substringBefore("&"), "UTF-8")
-        assertTrue(decodedQuery.contains("mediatype:movies"))
-        assertTrue(decodedQuery.contains("title:\"blue movie\""))
-        assertFalse(decodedQuery.contains("licenseurl"))
+    @Test fun buildsLocalizedMultiSearchUrl() {
+        val url = CatalogPolicy.buildSearchUrl("  blue   movie  ")!!
+        assertTrue(url.startsWith("https://api.themoviedb.org/3/search/multi?"))
+        assertTrue(url.contains("language=es-MX"))
+        assertTrue(url.contains("include_adult=false"))
+        assertTrue(url.contains("query=blue+movie"))
     }
 
     @Test fun rejectsEmptyOrExcessivelyLongQueries() {
-        assertNull(CatalogPolicy.buildSearchUrl("  ", "https://archive.org"))
-        assertNull(CatalogPolicy.buildSearchUrl("x".repeat(121), "https://archive.org"))
-        assertNotNull(CatalogPolicy.buildSearchUrl("x".repeat(120), "https://archive.org"))
+        assertNull(CatalogPolicy.buildSearchUrl(" "))
+        assertNull(CatalogPolicy.buildSearchUrl("x".repeat(121)))
+        assertNotNull(CatalogPolicy.buildSearchUrl("x".repeat(120)))
+    }
+
+    @Test fun validatesMovieAndTvDetailsUrls() {
+        assertEquals(
+            "https://api.themoviedb.org/3/movie/603?language=es-MX",
+            CatalogPolicy.detailsUrl("movie", 603)
+        )
+        assertEquals(
+            "https://api.themoviedb.org/3/tv/1399?language=es-MX",
+            CatalogPolicy.detailsUrl("tv", 1399)
+        )
+        assertNull(CatalogPolicy.detailsUrl("person", 603))
+        assertNull(CatalogPolicy.detailsUrl("movie", -1))
+    }
+
+    @Test fun onlyBuildsSafeTmdbImageUrls() {
+        assertEquals("https://image.tmdb.org/t/p/w500/poster.jpg", CatalogPolicy.imageUrl("/poster.jpg"))
+        assertNull(CatalogPolicy.imageUrl("https://evil.example/poster.jpg"))
+        assertNull(CatalogPolicy.imageUrl("/../poster.jpg"))
+    }
+
+    @Test fun extractsYearFromIsoDate() {
+        assertEquals(2024, CatalogPolicy.yearFromDate("2024-06-10"))
+        assertNull(CatalogPolicy.yearFromDate("unknown"))
+        assertNull(CatalogPolicy.yearFromDate(null))
     }
 }
