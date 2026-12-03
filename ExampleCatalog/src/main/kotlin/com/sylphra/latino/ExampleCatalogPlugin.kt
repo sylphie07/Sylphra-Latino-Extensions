@@ -18,7 +18,7 @@ class ExampleCatalogPlugin : Plugin() {
                 hint = "TMDB API Read Access Token"
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 setText(preferences.getString("tmdb_read_access_token", "").orEmpty())
-                singleLine = true
+                maxLines = 1
             }
 
             AlertDialog.Builder(settingsContext)
