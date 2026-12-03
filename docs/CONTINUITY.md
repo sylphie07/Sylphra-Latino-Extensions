@@ -163,3 +163,11 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - CI disparado por el commit de diagnóstico: pendiente de resultado.
 - Próximo paso: esperar CI success, publicar el nuevo `.cs3` y pedir al usuario ejecutar Test; recopilar el error detallado sin exponer el token. Si la respuesta es HTTP 401, comprobar token Read Access y regenerarlo si fue expuesto; si 404, revisar ID/ruta; si 429/5xx, tratar rate limit/servicio. Nunca registrar cabeceras Authorization.
 - No cambiar arquitectura ni modificar el manifiesto público hasta tener diagnóstico HTTP real.
+
+
+## Estado: corregir URL de temporadas TMDB — 2026-12-03
+
+- Error de CloudStream: `Expected URL scheme 'http' or 'https' but no scheme was found for com.sy...`; búsqueda ya funciona.
+- Causa raíz confirmada: interpolación Kotlin incorrecta `$CatalogPolicy.API_BASE` en URL de temporadas.
+- Cambio aplicado en `ExampleCatalogProvider.kt`, commit `51c4eeb4d99952e003ff8f4e52f186bd744b979c`, ahora usa `${CatalogPolicy.API_BASE}`.
+- Estado: código corregido, CI y prueba real pendientes. No publicar nuevo `.cs3` hasta CI exitoso.
