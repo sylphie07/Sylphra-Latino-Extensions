@@ -98,3 +98,33 @@
 - Se verificó en el contenido enviado que las funciones regional y Lucene existen y no quedan referencias a licenseurl/isAllowedLicense en CatalogPolicy.kt.
 - Commit: `0ac961b685bc948098a89c6d361d0fd05f2d8b5b`.
 - CI run `47185822012` fue creado automáticamente y estaba queued en el momento de esta actualización. Resultado pendiente.
+
+
+## 2026-12-03 — Retirada de Internet Archive y migración inicial a TMDB
+
+### Estado previo
+- Rama main; HEAD inicial inspeccionado: 7a465b2473f6a6464e1d303aefbd8e3083b53038.
+- CI #31 (run 47185822012) success, pero la prueba real en CloudStream no devolvió respuestas de búsqueda.
+- El usuario decidió retirar Internet Archive y usar TMDB como único catálogo de metadatos.
+
+### Cambios aplicados
+- `CatalogPolicy.kt`: eliminadas reglas y URLs de archive.org; añadidos builders de búsqueda multi TMDB, URL de detalle movie/tv, URL de imágenes y extracción de año.
+- `ExampleCatalogProvider.kt`: reemplazado proveedor Internet Archive por TMDB. Incluye búsqueda de películas/series, carga de fichas, consulta de temporadas/episodios y loadLinks() = false.
+- `TmdbSettings.kt`: nuevo estado en memoria para el token.
+- `ExampleCatalogPlugin.kt`: diálogo de ajustes para configurar/eliminar el TMDB API Read Access Token; almacenamiento local en SharedPreferences.
+- `CatalogPolicyTest.kt`: reemplazadas pruebas de Internet Archive por pruebas de búsqueda, URLs de detalle, imágenes y fechas.
+- `ExampleCatalog/build.gradle.kts`: versión 3, soporte Movie/TvSeries y descripción correcta.
+- Documentación reemplazada/actualizada: README.md, docs/ARCHITECTURE.md, docs/PROVIDERS.md y docs/SECURITY.md.
+
+### Límites y verificación
+- La búsqueda y los metadatos usan language=es-MX. Esto solo localiza textos y no acredita pistas de doblaje latino.
+- No hay reproducción, extractor ni detección de audio.
+- El token debe introducirse en ajustes del plugin; no se guardó en el repositorio.
+- La compilación y las pruebas del nuevo código quedan pendientes del CI posterior. No afirmar éxito hasta inspeccionar el resultado.
+
+### Próximos pasos
+1. Revisar CI y corregir errores de compilación o tests.
+2. Verificar instalación en CloudStream.
+3. Configurar el token desde los ajustes del plugin y probar búsqueda de películas y series.
+4. Validar carga de fichas y episodios.
+5. Mantener reproducción fuera de alcance hasta identificar fuentes autorizadas.
