@@ -129,3 +129,19 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Las referencias de Film App (allpeliculas, pelishouse, repelis, cinetux, pelispedia, pelisxd, rexpelis, pelisplay, waaw y dooood) siguen siendo referencias estáticas sin endpoints activos ni permiso de reutilización acreditados. No se implementarán extractores de contenido protegido sin autorización.
 - Bloqueo para la integración TMDB: se necesita una credencial API que el usuario deberá crear/configurar como secreto; no debe compartirse en el chat ni añadirse al código.
 - No se modificó código en esta sesión. La estrategia y el diagnóstico quedan documentados; TMDB aún no está implementado.
+
+
+## Migración a TMDB — 2026-12-03
+
+- Rama autorizada: main.
+- Estado inspeccionado al inicio: HEAD 7a465b2473f6a6464e1d303aefbd8e3083b53038; una sola rama main; CI #31 (run 47185822012) success.
+- Decisión del usuario: eliminar Internet Archive porque genera más problemas que soluciones y continuar con TMDB.
+- Código aplicado: CatalogPolicy.kt reescrito para construir URLs oficiales TMDB, locale es-MX, validación de IDs, imágenes y años.
+- Código aplicado: ExampleCatalogProvider.kt reemplazado por proveedor TMDB con búsqueda multi, fichas de películas/series y consulta de temporadas/episodios. loadLinks() permanece false.
+- Código aplicado: ExampleCatalogPlugin.kt añade diálogo de configuración para API Read Access Token y lo guarda en SharedPreferences local; TmdbSettings.kt mantiene el valor en memoria.
+- Tests reemplazados por pruebas unitarias de URL de búsqueda, IDs/tipos, rutas de imagen y fechas.
+- Módulo actualizado a versión 3 y soporte Movie/TvSeries.
+- Documentación actualizada: README, ARCHITECTURE, PROVIDERS y SECURITY.
+- Credencial pendiente: el usuario debe solicitar su TMDB API Read Access Token y configurarlo en los ajustes del plugin después de instalarlo. No compartirlo en el chat ni en Git.
+- Límites: es-MX localiza metadatos, no certifica doblaje latino. No hay enlaces de reproducción ni verificación de audio.
+- CI posterior a los cambios de código: pendiente de inspección; no declarar compilación verificada hasta revisar el run.
