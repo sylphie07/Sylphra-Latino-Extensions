@@ -100,3 +100,11 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Se conserva el filtro regional explícito y las validaciones de identificador, URL HTTPS canónica y consulta Lucene.
 - Alcance sin cambios: catálogo de metadatos únicamente; loadLinks() continúa devolviendo false. No se extraen ni reproducen archivos de vídeo.
 - Verificación pendiente: CI y pruebas unitarias tras el cambio; todavía no se ha generado un nuevo .cs3.
+
+
+## Corrección CI #30 — 2026-12-03
+
+- CI #30 falló en `CatalogPolicy.kt`: durante la retirada del validador de licencias también se eliminaron accidentalmente `isLatinAmericanSpanish()` y `escapeLucenePhrase()`.
+- Se restauró `CatalogPolicy.kt` desde el último commit previamente verificado (#26), retirando únicamente la lista/función de licencias y la cláusula `licenseurl` de la consulta/campos.
+- Commit correctivo: `d66379b9f90924a1bcccecd0b17f3e8603a7da18`.
+- La validación regional y el escape Lucene quedan restaurados; compilación/pruebas del commit correctivo aún no verificadas por CI.
