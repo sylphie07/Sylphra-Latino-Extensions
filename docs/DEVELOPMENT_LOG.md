@@ -128,3 +128,13 @@
 3. Configurar el token desde los ajustes del plugin y probar búsqueda de películas y series.
 4. Validar carga de fichas y episodios.
 5. Mantener reproducción fuera de alcance hasta identificar fuentes autorizadas.
+
+
+## 2026-12-03 — Corrección del CI #37
+
+- CI #37 (run 47189504173, commit c4d8e999) falló durante compilación Kotlin, antes de ejecutar tests.
+- Errores exactos: `singleLine` no resuelto en ExampleCatalogPlugin.kt; `ExtractorLink` no resuelto y, en consecuencia, `loadLinks` parecía no sobrescribir el método de MainAPI.
+- Correcciones aplicadas: reemplazado `singleLine = true` por `maxLines = 1`; importado `com.lagradost.cloudstream3.utils.ExtractorLink`.
+- Archivos modificados: ExampleCatalogPlugin.kt y ExampleCatalogProvider.kt.
+- Commits: a68f5c0 y 241f222.
+- CI posterior a las correcciones: pendiente.
