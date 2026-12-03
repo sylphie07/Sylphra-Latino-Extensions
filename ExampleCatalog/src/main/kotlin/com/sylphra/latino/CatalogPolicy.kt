@@ -48,6 +48,22 @@ internal object CatalogPolicy {
         }
     }
 
+    fun isLatinAmericanSpanish(values: List<String>): Boolean =
+        values.any { raw ->
+            val normalized = raw.trim().lowercase()
+                .replace('_', '-')
+                .replace(Regex("\\s+"), " ")
+            normalized in latinAmericanSpanishLocales ||
+                normalized in explicitLatinAmericanSpanishLabels
+        }
+
+    fun escapeLucenePhrase(value: String): String = buildString {
+        value.trim().replace(Regex("\\s+"), " ").forEach { character ->
+            if (character in "+-!(){}[]^\"~*?:\\/&|") append('\\')
+            append(character)
+        }
+    }
+
     fun buildSearchUrl(query: String, baseUrl: String): String? {
         val normalized = query.trim().replace(Regex("\\s+"), " ")
         if (normalized.isBlank() || normalized.length > MAX_QUERY_LENGTH) return null
