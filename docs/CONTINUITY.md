@@ -145,3 +145,10 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Credencial pendiente: el usuario debe solicitar su TMDB API Read Access Token y configurarlo en los ajustes del plugin después de instalarlo. No compartirlo en el chat ni en Git.
 - Límites: es-MX localiza metadatos, no certifica doblaje latino. No hay enlaces de reproducción ni verificación de audio.
 - CI posterior a los cambios de código: pendiente de inspección; no declarar compilación verificada hasta revisar el run.
+
+
+## Corrección CI #37 — 2026-12-03
+- Fallo real localizado en compilación Kotlin, no en tests: propiedad `singleLine` no existe para EditText en este contexto y faltaba importar `ExtractorLink` desde `com.lagradost.cloudstream3.utils`.
+- Corregido: `maxLines = 1` y el import explícito.
+- Commits aplicados: a68f5c01275b3385c9390113080655cc023e0cb7 y 241f2221430a68414eae9b0e128aca7c12aafeb2.
+- Pendiente: inspeccionar el CI disparado por el segundo commit. No hay todavía evidencia de compilación correcta.
