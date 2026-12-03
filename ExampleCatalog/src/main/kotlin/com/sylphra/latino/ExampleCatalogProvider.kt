@@ -99,7 +99,7 @@ class ExampleCatalogProvider : MainAPI() {
                         val season = seasons.optJSONObject(seasonIndex) ?: continue
                         val seasonNumber = season.optInt("season_number", -1)
                         if (seasonNumber < 0) continue
-                        val seasonUrl = "$CatalogPolicy.API_BASE/tv/$id/season/$seasonNumber?language=${CatalogPolicy.METADATA_LANGUAGE}"
+                        val seasonUrl = "${CatalogPolicy.API_BASE}/tv/$id/season/$seasonNumber?language=${CatalogPolicy.METADATA_LANGUAGE}"
                         val seasonData = JSONObject(app.get(seasonUrl, headers = authHeaders()).text)
                         val seasonEpisodes = seasonData.optJSONArray("episodes") ?: continue
                         for (episodeIndex in 0 until seasonEpisodes.length()) {
