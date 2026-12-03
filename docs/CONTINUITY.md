@@ -117,3 +117,15 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - Se conservaron las funciones de validación regional, escape Lucene, validación de identificadores y validación de URL canónica.
 - Commit aplicado: `0ac961b685bc948098a89c6d361d0fd05f2d8b5b`.
 - CI asociado: run `47185822012`, estado queued al registrar esta nota. No hay resultado de compilación todavía.
+
+
+## Actualización de continuidad — 2026-12-03
+
+- HEAD real de main al iniciar esta sesión: cadc662e9dec0dba3b0a54324cf52cafe5dc7dd3. Rama autorizada: main.
+- CI #31, run 47185822012, commit 0ac961b685bc948098a89c6d361d0fd05f2d8b5b: success. Pruebas y compilación completadas.
+- El usuario probó el proveedor en CloudStream. El plugin carga y ejecuta las búsquedas de prueba, pero el test reporta "did not return any search responses".
+- Causa probable: el filtro exige región latinoamericana explícita, pero Internet Archive suele usar códigos genéricos como spa. No relajar el filtro ni etiquetar audio sin evidencia.
+- Decisión: migrar el catálogo principal a la API oficial de TMDB para metadatos, manteniendo Internet Archive como proveedor secundario. TMDB no verifica pistas de audio ni proporciona streams.
+- Las referencias de Film App (allpeliculas, pelishouse, repelis, cinetux, pelispedia, pelisxd, rexpelis, pelisplay, waaw y dooood) siguen siendo referencias estáticas sin endpoints activos ni permiso de reutilización acreditados. No se implementarán extractores de contenido protegido sin autorización.
+- Bloqueo para la integración TMDB: se necesita una credencial API que el usuario deberá crear/configurar como secreto; no debe compartirse en el chat ni añadirse al código.
+- No se modificó código en esta sesión. La estrategia y el diagnóstico quedan documentados; TMDB aún no está implementado.
