@@ -1,73 +1,59 @@
 package com.sylphra.latino
 
-import com.lagradost.cloudstream3.LoadResponse
-import com.lagradost.cloudstream3.MainAPI
-import com.lagradost.cloudstream3.SearchResponse
-import com.lagradost.cloudstream3.TvType
+import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.app
-import com.lagradost.cloudstream3.SubtitleFile
-import com.lagradost.cloudstream3.utils.ExtractorLink
-import com.lagradost.cloudstream3.newMovieLoadResponse
-import com.lagradost.cloudstream3.newMovieSearchResponse
-import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Catálogo de consulta de Internet Archive.
- * Filtra por metadatos explícitos de español latinoamericano; no aplica
- * filtros de licencia. No extrae ni entrega enlaces de reproducción.
+ * TMDB metadata catalog. It does not provide video streams or certify audio tracks.
+ * The es-MX parameter localizes metadata; it is not proof of Latin American dubbing.
  */
 class ExampleCatalogProvider : MainAPI() {
-    override var mainUrl = "https://archive.org"
-    override var name = "Sylphra Latino · Archivo Público"
-    override var lang = "es"
-    override val supportedTypes = setOf(TvType.Movie)
+    override var mainUrl = CatalogPolicy.API_BASE
+    override var name = "Sylphra Latino · TMDB"
+    override var lang = "es-MX"
+    override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries)
     override val hasMainPage = false
 
-    private fun JSONObject.stringValues(key: String): List<String> {
-        return when (val value = opt(key)) {
-            is JSONArray -> (0 until value.length()).mapNotNull { index ->
-                value.optString(index).takeIf { it.isNotBlank() }
-            }
-            is String -> value.split(Regex("[;,|\\n]"))
-                .map(String::trim)
-                .filter(String::isNotBlank)
-            null -> emptyList()
-            else -> listOf(value.toString()).filter(String::isNotBlank)
-        }
+    private fun authHeaders(): Map<String, String> {
+        val token = TmdbSettings.accessToken.orEmpty()
+        return mapOf(
+            "Authorization" to "Bearer $token",
+            "accept" to "application/json"
+        )
     }
 
-    private fun JSONObject.stringValue(key: String): String =
-        stringValues(key).joinToString(" ").ifBlank { optString(key).takeIf { it != "null" }.orEmpty() }
-
-    private fun searchUrl(query: String): String? =
-        CatalogPolicy.buildSearchUrl(query, mainUrl)
-
     override suspend fun search(query: String): List<SearchResponse> {
-        if (query.isBlank() || searchUrl(query) == null) return emptyList()
+        val url = CatalogPolicy.buildSearchUrl(query) ?: return emptyList()
+        if (TmdbSettings.accessToken.isNullOrBlank()) return emptyList()
 
         return try {
-            val response = app.get(searchUrl(query) ?: return emptyList()).text
-            val docs = JSONObject(response)
-                .optJSONObject("response")
-                ?.optJSONArray("docs") ?: return emptyList()
+            val results = JSONObject(app.get(url, headers = authHeaders()).text)
+                .optJSONArray("results") ?: return emptyList()
 
             buildList {
-                for (index in 0 until docs.length()) {
-                    val item = docs.optJSONObject(index) ?: continue
-                    val identifier = item.optString("identifier").takeIf(CatalogPolicy::isValidIdentifier) ?: continue
-                    val title = item.optString("title").takeIf { it.isNotBlank() } ?: continue
-                    if (!CatalogPolicy.isLatinAmericanSpanish(item.stringValues("language"))) continue
+                for (i in 0 until results.length()) {
+                    val item = results.optJSONObject(i) ?: continue
+                    val mediaType = item.optString("media_type")
+                    val id = item.optInt("id", -1)
+                    if (id <= 0) continue
 
-                    add(
-                        newMovieSearchResponse(
-                            title,
-                            "$mainUrl/details/$identifier",
-                            TvType.Movie
-                        ) {
-                            this.posterUrl = "https://archive.org/services/img/$identifier"
-                        }
-                    )
+                    val title = when (mediaType) {
+                        "movie" -> item.optString("title")
+                        "tv" -> item.optString("name")
+                        else -> continue
+                    }.takeIf { it.isNotBlank() } ?: continue
+                    val detailsUrl = CatalogPolicy.detailsUrl(mediaType, id) ?: continue
+                    val poster = CatalogPolicy.imageUrl(item.optString("poster_path").takeIf { it != "null" })
+
+                    when (mediaType) {
+                        "movie" -> add(newMovieSearchResponse(title, detailsUrl, TvType.Movie) {
+                            this.posterUrl = poster
+                        })
+                        "tv" -> add(newTvSeriesSearchResponse(title, detailsUrl, TvType.TvSeries) {
+                            this.posterUrl = poster
+                        })
+                    }
                 }
             }
         } catch (_: Exception) {
@@ -76,31 +62,70 @@ class ExampleCatalogProvider : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
-        val identifier = CatalogPolicy.identifierFromDetailsUrl(url) ?: return null
+        if (TmdbSettings.accessToken.isNullOrBlank()) return null
+        val match = Regex("^https://api\\.themoviedb\\.org/3/(movie|tv)/([1-9][0-9]*)\\?language=es-MX$").matchEntire(url)
+            ?: return null
+        val mediaType = match.groupValues[1]
+        val id = match.groupValues[2].toIntOrNull() ?: return null
 
         return try {
-            val metadata = JSONObject(app.get("$mainUrl/metadata/$identifier").text)
-                .optJSONObject("metadata") ?: return null
+            val details = JSONObject(app.get(url, headers = authHeaders()).text)
+            val title = if (mediaType == "movie") details.optString("title") else details.optString("name")
+            if (title.isBlank()) return null
+            val overview = details.optString("overview").takeIf { it.isNotBlank() && it != "null" }
+            val poster = CatalogPolicy.imageUrl(details.optString("poster_path").takeIf { it != "null" })
+            val backdrop = CatalogPolicy.imageUrl(details.optString("backdrop_path").takeIf { it != "null" })
+            val releaseDate = if (mediaType == "movie") details.optString("release_date") else details.optString("first_air_date")
+            val year = CatalogPolicy.yearFromDate(releaseDate)
+            val genres = details.optJSONArray("genres")?.let { array ->
+                (0 until array.length()).mapNotNull { array.optJSONObject(it)?.optString("name")?.takeIf(String::isNotBlank) }
+            }
 
-            if (!CatalogPolicy.isLatinAmericanSpanish(metadata.stringValues("language"))) return null
+            if (mediaType == "movie") {
+                newMovieLoadResponse(title, url, TvType.Movie, url) {
+                    this.posterUrl = poster
+                    this.backgroundPosterUrl = backdrop
+                    this.plot = overview
+                    this.year = year
+                    this.tags = genres
+                }
+            } else {
+                val episodes = mutableListOf<Episode>()
+                val seasons = details.optJSONArray("seasons")
+                if (seasons != null) {
+                    for (seasonIndex in 0 until seasons.length()) {
+                        val season = seasons.optJSONObject(seasonIndex) ?: continue
+                        val seasonNumber = season.optInt("season_number", -1)
+                        if (seasonNumber < 0) continue
+                        val seasonUrl = "$CatalogPolicy.API_BASE/tv/$id/season/$seasonNumber?language=${CatalogPolicy.METADATA_LANGUAGE}"
+                        val seasonData = JSONObject(app.get(seasonUrl, headers = authHeaders()).text)
+                        val seasonEpisodes = seasonData.optJSONArray("episodes") ?: continue
+                        for (episodeIndex in 0 until seasonEpisodes.length()) {
+                            val episode = seasonEpisodes.optJSONObject(episodeIndex) ?: continue
+                            val episodeNumber = episode.optInt("episode_number", -1)
+                            if (episodeNumber < 0) continue
+                            val episodeId = episode.optInt("id", -1)
+                            val episodeName = episode.optString("name").takeIf { it.isNotBlank() }
+                                ?: "Episodio $episodeNumber"
+                            val episodeData = "$id|$seasonNumber|$episodeNumber|$episodeId"
+                            episodes.add(newEpisode(episodeData) {
+                                this.name = episodeName
+                                this.season = seasonNumber
+                                this.episode = episodeNumber
+                                this.posterUrl = CatalogPolicy.imageUrl(episode.optString("still_path").takeIf { it != "null" })
+                                this.description = episode.optString("overview").takeIf { it.isNotBlank() && it != "null" }
+                            })
+                        }
+                    }
+                }
 
-            val title = metadata.stringValue("title").takeIf { it.isNotBlank() } ?: identifier
-            val description = metadata.stringValue("description").takeIf { it.isNotBlank() }
-            val year = metadata.stringValue("year").toIntOrNull()
-            val subjects = metadata.optJSONArray("subject")?.let { array ->
-                (0 until array.length()).mapNotNull { array.optString(it).takeIf(String::isNotBlank) }
-            } ?: emptyList()
-
-            newMovieLoadResponse(
-                title,
-                "$mainUrl/details/$identifier",
-                TvType.Movie,
-                identifier
-            ) {
-                this.posterUrl = "https://archive.org/services/img/$identifier"
-                this.plot = description
-                this.year = year
-                this.tags = subjects
+                newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
+                    this.posterUrl = poster
+                    this.backgroundPosterUrl = backdrop
+                    this.plot = overview
+                    this.year = year
+                    this.tags = genres
+                }
             }
         } catch (_: Exception) {
             null
@@ -112,8 +137,5 @@ class ExampleCatalogProvider : MainAPI() {
         isCasting: Boolean,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
-    ): Boolean {
-        // Catálogo de metadatos únicamente: no se distribuyen enlaces de vídeo.
-        return false
-    }
+    ): Boolean = false
 }
