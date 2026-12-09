@@ -43,3 +43,10 @@ CatalogPolicyTest.kt cubre:
 - El CI #37 terminó en failure al compilar Kotlin; los tests y el empaquetado no se ejecutaron.
 - Se corrigieron dos errores de compilación en ExampleCatalogPlugin.kt y ExampleCatalogProvider.kt.
 - La nueva ejecución tras estos commits queda pendiente de verificación.
+
+
+## Fundación de reproducción (rama playback-foundation)
+- Se añadió `PlaybackDataParserTest.kt` para los formatos existentes de película y episodio y sus entradas inválidas.
+- El parser es Kotlin puro; los tests se ejecutan junto con `gradle :ExampleCatalog:test --stacktrace`.
+- `loadLinks()` delega en `PlaybackRegistry`. Sin proveedores registrados, devuelve false.
+- La compilación y los tests de esta rama quedan pendientes de CI. El workflow se dispara por pull_request hacia main; push a ramas distintas de main no lo dispara.
