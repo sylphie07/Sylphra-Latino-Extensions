@@ -177,3 +177,34 @@
 - Formatos de `data`: película = URL de detalle TMDB; episodio = `tmdbId|seasonNumber|episodeNumber|episodeId`.
 - No se aplicaron cambios de código. La visibilidad pública se mantiene a decisión del usuario.
 - Advertencia: revisar historial completo y artefactos/logs antes de volver a privado; revisar solo archivos actuales no garantiza que no existan secretos históricos.
+
+
+## 2026-12-08 — Fundación de reproducción aislada
+
+### Inspección previa
+- Repositorio: `sylphie07/Sylphra-Latino-Extensions`, público, permisos de escritura confirmados.
+- Rama base: `main`; HEAD exacto: `a095960e9836e4d23a0dc0f7bc59bf1f52ea1362`.
+- La rama `playback-foundation` no existía. Se creó desde el HEAD indicado.
+- Se leyeron los documentos técnicos y los archivos de proveedor, ajustes, configuración Gradle, tests y workflow.
+- El proveedor TMDB conserva sus formatos de datos actuales; la reproducción no estaba implementada.
+
+### Cambios aplicados
+- Añadido `PlaybackRequest.kt`: modelo tipado para película o episodio, con metadatos opcionales.
+- Añadido `PlaybackDataParser.kt`: parser estricto para URL de película TMDB y formato de episodio de cuatro campos.
+- Añadido `PlaybackProvider.kt`: interfaz de integración para proveedores autorizados.
+- Añadido `PlaybackRegistry.kt`: registro de proveedores, ejecución aislada, logging de errores y propagación de CancellationException.
+- Actualizado `ExampleCatalogProvider.kt`: `loadLinks()` valida los datos y delega al registro.
+- Añadido `PlaybackDataParserTest.kt`: tests de película, episodio, ID de episodio opcional y entradas inválidas.
+- No se añadió una fuente concreta. El registro queda vacío y no produce enlaces.
+
+### Verificación
+- Commits de archivos creados/actualizados en la rama: `4bf8df3`, `eefee85`, `ecf8bdde`, `c093f33`, `e0b1be4`, `c635854`.
+- Resultado CI: pendiente. El workflow admite pull_request hacia main; un push a la rama por sí solo no ejecuta este workflow.
+- No se ha instalado ni probado el plugin en CloudStream.
+- No se ha fusionado la rama ni modificado main.
+
+### Restricciones y siguientes pasos
+- La base no extrae ni reproduce contenido por sí sola.
+- No implementar fuentes sin autorización verificable ni eludir DRM, autenticación o controles de acceso.
+- Abrir PR de borrador para ejecutar CI, inspeccionar resultados y corregir fallos demostrados.
+- Mantener TMDB, credenciales y búsqueda/carga de catálogo sin cambios funcionales.
