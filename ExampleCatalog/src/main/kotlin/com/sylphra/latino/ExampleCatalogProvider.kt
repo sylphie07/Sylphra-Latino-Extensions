@@ -142,5 +142,8 @@ class ExampleCatalogProvider : MainAPI() {
         isCasting: Boolean,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
-    ): Boolean = false
+    ): Boolean {
+        val request = PlaybackDataParser.parse(data) ?: return false
+        return PlaybackRegistry.loadLinks(request, isCasting, subtitleCallback, callback)
+    }
 }

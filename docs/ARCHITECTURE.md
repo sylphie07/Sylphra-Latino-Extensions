@@ -40,3 +40,11 @@ Extensión independiente de CloudStream para catálogo de películas y series co
 - TMDB está implementado como catálogo de metadatos para películas y series.
 - Requiere configurar el API Read Access Token en los ajustes del plugin.
 - Reproducción y verificación de audio aún no implementadas.
+
+
+## Fundación de reproducción (rama playback-foundation)
+- `PlaybackDataParser` normaliza los formatos de datos ya emitidos por el catálogo TMDB.
+- `PlaybackRequest` representa películas y episodios con metadatos opcionales.
+- `PlaybackProvider` define el contrato para fuentes autorizadas.
+- `PlaybackRegistry` coordina proveedores registrados y aísla sus fallos.
+- No hay proveedores registrados por defecto: la arquitectura está preparada, pero no existe reproducción activa.

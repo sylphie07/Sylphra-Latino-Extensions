@@ -44,3 +44,7 @@ No se implementarán extractores de contenido protegido sin autorización verifi
 ## Proveedor retirado
 
 Internet Archive fue eliminado del código activo porque su campo language suele identificar el idioma de forma genérica y no permite aplicar con fiabilidad la preferencia regional del proyecto. No quedan endpoints ni validadores de archive.org en el proveedor activo.
+
+
+## Contrato de reproducción (rama playback-foundation)
+La capa `PlaybackProvider` y el `PlaybackRegistry` permiten integrar proveedores independientes sin acoplarlos al catálogo TMDB. Cada proveedor deberá contar con autorización verificable y emitir enlaces reales mediante el callback de CloudStream. No se ha registrado ningún proveedor concreto; el registro permanece vacío y no se generan enlaces. La presencia de este contrato no acredita disponibilidad de reproducción.

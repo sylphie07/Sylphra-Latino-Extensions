@@ -194,3 +194,23 @@ La integración actual es solo catálogo/metadata. Los registros y licencias son
 - La configuración activa de token se guarda localmente en CloudStream; no pedir al usuario que comparta el token.
 - La inspección de los archivos activos no sustituye una auditoría completa del historial Git. Antes de volver a privado, revisar también historial por secretos, Actions logs/artifacts y cualquier dato personal.
 - No se modificó código en esta revisión. Próximo paso: decidir la integración de fuentes de reproducción con autorización verificable; no alterar el catálogo TMDB estable.
+
+
+## Base de reproducción — rama playback-foundation — 2026-12-08
+
+- Autorización del usuario: crear una rama de trabajo y aplicar la base técnica, sin modificar ni fusionar `main`.
+- Inspección previa: repositorio público, permisos de escritura confirmados; rama predeterminada `main`; HEAD de partida `a095960e9836e4d23a0dc0f7bc59bf1f52ea1362`. La rama `playback-foundation` no existía y fue creada desde ese HEAD.
+- Documentación inspeccionada: continuidad, registro de desarrollo, arquitectura, proveedores, seguridad y compilación/pruebas. También se revisaron proveedor TMDB, política de catálogo, plugin, ajustes, tests, Gradle y workflow.
+- Estado funcional de partida: catálogo TMDB operativo según la última evidencia registrada; películas guardan URL de detalle y episodios usan `tmdbId|seasonNumber|episodeNumber|episodeId`; `loadLinks()` devolvía false.
+- Cambios aplicados en esta rama:
+  - Añadido `PlaybackRequest.kt` con modelo normalizado de película/episodio y campos opcionales title/year/season/episode/tmdbEpisodeId/imdbId.
+  - Añadido `PlaybackDataParser.kt` para interpretar los dos formatos de datos ya existentes sin alterar `search()`, `load()` ni la estructura de los episodios.
+  - Añadido `PlaybackProvider.kt` como contrato para futuras fuentes con autorización verificable.
+  - Añadido `PlaybackRegistry.kt` con aislamiento de errores, propagación de cancelación y retorno true solo cuando se emite al menos un ExtractorLink.
+  - Actualizado `ExampleCatalogProvider.loadLinks()` para parsear la entrada y delegar en el registro.
+  - Añadidos tests unitarios del parser.
+- No se ha registrado ningún PlaybackProvider concreto. El registro inicia vacío; por tanto, `loadLinks()` seguirá devolviendo false hasta integrar una fuente autorizada.
+- No se implementaron extractores, scraping, bypass de DRM/autenticación ni reproducción desde dominios no verificados.
+- No se cambió el token TMDB ni se añadieron credenciales.
+- Estado de verificación al registrar: cambios aplicados en GitHub; compilación y tests pendientes de CI. No afirmar que compila hasta revisar el workflow.
+- Próximos pasos: ejecutar CI mediante PR de borrador contra main; corregir únicamente errores demostrados; revisar el diff; no fusionar sin autorización expresa.
